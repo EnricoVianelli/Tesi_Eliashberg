@@ -26,7 +26,7 @@ for i = 1:nT
     [s1, s2] = mattis_bardeen(hw, Delta, kT(i));
     sigma1(i, :) = s1; sigma2(i, :) = s2;
     % gamma finito
-    [s1_gamma, s2_gamma] = mb_finite_tau(hw, Delta, kT(i), gamma*c*1e-12*4.13567);
+    [s1_gamma, s2_gamma] = zimmermann_finite_tau(hw, Delta, kT(i), gamma*c*1e-12*4.13567);
     sigma1_gamma(i, :) = s1_gamma; sigma2_gamma(i, :) = s2_gamma;
 end
 

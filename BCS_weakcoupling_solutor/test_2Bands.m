@@ -10,14 +10,16 @@ nT = numel(T);
 nW = numel(hw);
 
 % Parametri liberi modello
-p = 0.675;                       % band weight 
-gamma_1 = [139 148.1 151.3 145.4];                 % in cm^-1
-gamma_2 = [147.8 149.2 150.1 147.9];                 % in cm^-1
-Delta_1 = [3.282 2.512 2.317 1.561];                 % in meV
-Delta_2 = [0.974 1.268 1.372 1.032];                 % in meV
+p = 0.308;%0.675;                       % band weight 
+gamma_1 = [307.9 243.0 219.4 89.9];%[139 148.1 151.3 145.4];                 % in cm^-1
+gamma_2 = [30.0 78.1 133.5 95.5];                 % in cm^-1
+Delta_1 = [5.054 3.477 2.470 2.078];%[3.282 2.512 2.317 1.561];                 % in meV
+Delta_2 = [1.192 1.515 1.805 1.243];%[0.974 1.268 1.372 1.032];                 % in meV
 sigma_tot = zeros(nT, nW); % due bande sigma_tot = p*sigma_1 + (1-p)sigma_2
 % Iterate over T for BCS prediction
 for i = 1:nT
+   % Delta_1 = Delta0_1*tanh(1.74*sqrt(Tc/T(i) - 1));
+   % Delta_2 = Delta0_2*tanh(1.74*sqrt(Tc/T(i) - 1));
     s_1 = zimmermann_finite_tau(hw, Delta_1(i), kT(i), gamma_1(i)*c*1e-12*4.13567); % all in meV
     s_2 = zimmermann_finite_tau(hw, Delta_2(i), kT(i), gamma_2(i)*c*1e-12*4.13567);
     sigma_tot(i, :) = p.*s_1 + (1 - p).*s_2;
@@ -60,7 +62,7 @@ xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_2(10^{-3}(\Omega/\\sq)^{-1})')
 set(gca, 'FontSize', 18)
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-%exportgraphics(gcf, 'BCS_MgB2_real_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');
+%exportgraphics(gcf, 'BCS_MgB2_real_cond_fitexp.pdf', 'ContentType', 'vector');
 
 
 % Plotting imaginary part -----------------------------------
@@ -87,4 +89,4 @@ xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_2(10^{-3}(\Omega/sq)^{-1})')
 set(gca, 'FontSize', 18)
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-%exportgraphics(gcf, 'BCS_MgB2_imm_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');
+%exportgraphics(gcf, 'BCS_MgB2_imm_cond_fitexp.pdf', 'ContentType', 'vector');

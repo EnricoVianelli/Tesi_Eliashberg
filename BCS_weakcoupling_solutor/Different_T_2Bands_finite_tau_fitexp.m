@@ -15,13 +15,17 @@ nT       = numel(T);
 sigma_dc = 0.65;               % sigma_n letto a occhio dai dati a 35 K
 gs       = 100;                % gamma [cm^-1] (paper 150 +70/-50)
 
-nStart   = 10;                 % numero di partenze casuali (per uscire da minimi locali) ~25 min
+nStart   = 20;                 % numero di partenze casuali (per uscire da minimi locali) ~25 min
 errRel   = 0.05;               % errore relativo assunto sui dati (pesi)
 errFloor = 0.05;               % errore minimo assoluto = errFloor*max|dato| (per T e componente)
 
 useGammaReg = true;            % penalizza gamma lontano dal valore normale (150 +70/-50 cm^-1)
 gamma0      = 150;  gammaSig = 60;
-wPen        = 10;              % peso delle penalità (ordine dei gap, monotonia, gamma)
+wPen        = 0.1;              % peso delle penalità (ordine dei gap, monotonia, gamma)
+
+% moltiplicatori di peso [T1 T2 T3 T4] = [3 15 20 27] K
+wRe = [1 1 1 1];   
+wIm = [1 1 1 1];
 
 %% ---------------- Dati sperimentali ----------------
 %clean_wpd_csv('raw_sigma1_MgB2.csv', 'Real_cond_MgB2.csv', T)
@@ -43,14 +47,19 @@ for i = 1:nT
     D.eI{i}  = errRel*abs(D.yI{i}) + errFloor*max(abs(D.yI{i}));
 end
 
+for i = 1:nT
+    D.eR{i} = D.eR{i}/wRe(i);
+    D.eI{i} = D.eI{i}/wIm(i);
+end
 %% ---------------- Vettore parametri, guess iniziale e bounds ----------------
-% x = [p, D1(1..nT), D2(1..nT), g1(1..nT)/gs, g2(1..nT)/gs]
+%x = [p, D1(1..nT), D2(1..nT), g1(1..nT)/gs, g2(1..nT)/gs]
 D10 = 4.8;  D20 = 2.2;                          % guess a T=0
 bcs = @(Tk) tanh(1.74*sqrt(max(Tc./Tk - 1, 0))); % andamento tipo BCS per il guess
-x_init = [0.5, D10*bcs(T), D20*bcs(T), 150/gs*ones(1,nT), 150/gs*ones(1,nT)];
+x_init = [0.5, D10*ones(1,nT), D20*ones(1,nT), 150/gs*ones(1,nT), 150/gs*ones(1,nT)];
+%[0.5, D10*bcs(T), D20*bcs(T), 150/gs*ones(1,nT), 150/gs*ones(1,nT)];
 
 lb = [0,   0.05*ones(1,nT), 0.05*ones(1,nT),  30/gs*ones(1,nT),  30/gs*ones(1,nT)];
-ub = [1,   8.00*ones(1,nT), 5.00*ones(1,nT), 600/gs*ones(1,nT), 600/gs*ones(1,nT)];
+ub = [1,   10.00*ones(1,nT), 5.00*ones(1,nT), 600/gs*ones(1,nT), 600/gs*ones(1,nT)];
 
 %% --- Fit (multi-start + lsqnonlin) ---
 opts = optimoptions('lsqnonlin', 'Display','off', 'MaxIterations',400, ...
@@ -106,6 +115,7 @@ grid on; set(gca,'FontSize',18,'XScale','log')
 xlabel('Frequency (cm^{-1})'); ylabel('\sigma_1 (10^{-3} (\Omega/sq)^{-1})')
 title('MgB$_2$ - Real part', 'Interpreter','latex')
 legend('Interpreter','latex','Location','best', 'Fontsize', 18)
+exportgraphics(gcf, 'BCS_2Bands_MgB2_real_cond_fit_freeD.pdf', 'ContentType', 'vector');
 
 figure; hold on                                   % Imaginary
 for i = 1:nT
@@ -119,6 +129,7 @@ grid on; set(gca,'FontSize',18,'XScale','log')
 xlabel('Frequency (cm^{-1})'); ylabel('\sigma_2 (10^{-3} (\Omega/sq)^{-1})')
 title('MgB$_2$ - Imaginary part', 'Interpreter','latex')
 legend('Interpreter','latex','Location','best', 'Fontsize', 18)
+exportgraphics(gcf, 'BCS_2Bands_MgB2_imm_cond_fit_freeD.pdf', 'ContentType', 'vector');
 
 figure                                            % Parameters vs T
 subplot(1,2,1); errorbar(T, D1, eD1, 'o-', 'LineWidth',1.5); hold on
@@ -127,6 +138,7 @@ xlabel('T (K)'); ylabel('\Delta (meV)'); legend('\Delta_1','\Delta_2'); set(gca,
 subplot(1,2,2); errorbar(T, g1, eg1, 'o-', 'LineWidth',1.5); hold on
 errorbar(T, g2, eg2, 's-', 'LineWidth',1.5); grid on
 xlabel('T (K)'); ylabel('\gamma (cm^{-1})'); legend('\gamma_1','\gamma_2'); set(gca,'FontSize',14)
+exportgraphics(gcf, 'BCS_2Bands_MgB2_parameters_freeD.pdf', 'ContentType', 'vector');
 
 %% ================= FUNZIONI =================
 function [p, D1, D2, g1, g2] = unpack(x, D)
