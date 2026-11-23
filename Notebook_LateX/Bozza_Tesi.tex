@@ -124,8 +124,8 @@ dissipative part. The first term of Eq.~\ref{eq:MB-real_cond} represents the eff
 thermally excited quasiparticles, which vanishes when $T=0$.
 The second term mainly accounts for the contribution of
 photon-excited quasiparticles; it requires the breaking
-of a Cooper pair, so it is basically zero for $\hbar \omega < 2\Delta (T)$. How-
-ever, there is a small contribution possible of quasiparticles thermally excited across the gap under the critical temperature.
+of a Cooper pair, so it is basically zero for $\hbar \omega < 2\Delta (T)$. 
+However, there is a small contribution possible of quasiparticles thermally excited across the gap under the critical temperature.
 
 \subsection{Numerical Integration of the Mattis-Bardeen formula}
 
@@ -138,12 +138,12 @@ I_2 &= \frac{1}{\hbar\omega} \int_{\Delta -\hbar\omega}^{-\Delta} \frac{\left[ 1
 I_3 &= \frac{1}{\hbar\omega} \int_{\Delta - \hbar\omega, -\Delta}^{\Delta} \frac{\left[ 1 - 2f(E + \hbar\omega) \right] \left( E^2 + \Delta^2 + \hbar\omega E \right)}{\sqrt{\Delta^2 - E^2} \sqrt{\Delta^2 - (E + \hbar\omega)^2}} \, dE.
 \end{align}
 The problems are in the square root terms in the denominators, which lead to singularities. 
-To overcome this issue, i used a change of variable in the integrals that cancels out the singular terms in the denominator.
+To overcome this issue, i used a change of variable in the integrals that cancels out the singular terms in the denominators.
 
 
 For the integral $I_1$ we have a problem in the lower limit $E= \Delta$, but using 
 \[
-    E = \Delta~cosh(u) \quad \leftrightarrow \quad u = cosh^{-1}(\frac{E}{\Delta}),
+    E = \Delta\cosh(u) \quad \leftrightarrow \quad u = \cosh^{-1}(\frac{E}{\Delta}),
 \]
 so that
 \[
@@ -151,29 +151,36 @@ so that
 \]
 and the integral becames
 \begin{equation}
-    I_1 = \frac{2}{\hbar\omega} \int_{0}^{\infty} \frac{\left[ f(\Delta cosh(u)) - f(\Delta~cosh(u) + \hbar\omega) \right] \left[ \Delta^2(cosh^2(u) + 1) + \hbar\omega \Delta~cosh(u) \right]}{ \sqrt{(\Delta~cosh(u) + \hbar\omega)^2 - \Delta^2}} \, du .
+    \begin{split}
+            I_1 = \frac{2}{\hbar\omega} \int_{0}^{\infty}& \frac{\left[ f(\Delta \cosh(u)) - f(\Delta\cosh(u) + \hbar\omega) \right]}{ \sqrt{(\Delta\cosh(u) + \hbar\omega)^2 - \Delta^2}}\times \\
+            &\times \left[ \Delta^2(\cosh^2(u) + 1) + \hbar\omega \Delta\cosh(u) \right]du.              
+    \end{split}
+\label{eq:I1_nosingularities}
 \end{equation}
-Now we can integrate numerically with the standard methods in MATLAB sush as .
-
 
 The integrals $I_2$ and $I_3$ have singularities both in the lower and upper limits, we can write them as
 \begin{equation}
-    \frac{1}{\hbar\omega} \int_{a}^{b} \frac{\left[ 1 - 2f(E + \hbar\omega) \right] \left( E^2 + \Delta^2 + \hbar\omega E \right)}{\sqrt{b^2 - E^2} \sqrt{(E^2 - a^2}} \, dE.
-    \label{eq: change var integral}
+    \frac{1}{\hbar\omega} \int_{a}^{b} \frac{\left[ 1 - 2f(E + \hbar\omega) \right] \left( E^2 + \Delta^2 + \hbar\omega E \right)}{\sqrt{b^2 - E^2} \sqrt{E^2 - a^2}} \, dE.
+    \label{eq:gen_form_I2_I3}
 \end{equation}
 Then with the change of variables
 \[
-    E = \frac{b-a}{2}~sin(t) + \frac{b+a}{2} \quad \leftrightarrow \quad t = sin^{-1}\left(\frac{2E - (b+a)}{b-a}\right),
+    E = \frac{b-a}{2}\sin(t) + \frac{b+a}{2} \quad \leftrightarrow \quad t = \sin^{-1}\left(\frac{2E - (b+a)}{b-a}\right),
 \]
 that leads to 
 \[
-    dt = \frac{dE}{\sqrt{b - E}\sqrt{E - a}} \Rightarrow dE = \sqrt{(b - E)(E - a)} dt,
+    dt = \frac{dE}{\sqrt{b - E}\sqrt{E - a}} \quad \Rightarrow \quad dE = \sqrt{(b - E)(E - a)} dt,
 \]
-we can rewrite Eq.~\ref{eq: change var integral} as
+we can rewrite Eq.~\ref{eq:gen_form_I2_I3} as
 \begin{equation}
-    \frac{1}{\hbar\omega} \int_{-\pi/2}^{\pi/2} \frac{\left[ 1 - 2f\left(\frac{b-a}{2}~sin(t) + \frac{b+a}{2} + \hbar\omega\right) \right] \left[ \left(\frac{b-a}{2}~sin(t) + \frac{b+a}{2}\right)^2 + \Delta^2 + \hbar\omega \left(\frac{b-a}{2}~sin(t) + \frac{b+a}{2}\right) \right]}{\sqrt{(b + E)(E + a)}} \, dt.
+    \begin{split}
+            \frac{1}{\hbar\omega} \int_{-\pi/2}^{\pi/2}& \frac{\left[ 1 - 2f\left(\frac{b-a}{2}\sin(t) + \frac{b+a}{2} + \hbar\omega\right) \right] }{\sqrt{(b + E)(E + a)}}\times\\ 
+                &\times \left[ \left(\frac{b-a}{2}\sin(t) + \frac{b+a}{2}\right)^2 + \Delta^2 + \hbar\omega \left(\frac{b-a}{2}\sin(t) + \frac{b+a}{2}\right) \right] dt.
+    \end{split}
+\label{eq:I2_I3_nosingularities}
 \end{equation}
 And the singularities have been removed.
+Now we can integrate numerically with the standard methods in MATLAB, personally i have used the function \texttt{"integral()"} which employs the Simpson algorithms.
 
 \section{Zimmermann formula for finite scattering rate}
 
@@ -181,12 +188,39 @@ The Zimmerman forrmula is a generalization of the Mattis Bardeen equations for f
 parametrized by the scattering rate $\gamma = 1/\tau$. This parameter depends both on the material and the temperature.
 While the Eqs.~\ref{eq:MB-real_cond} and~\ref{eq:MB-imag_cond} are just valid for the two limit cases $\tau \rightarrow 0$ and $\tau \rightarrow \infty$ (dirty and clean limit respectively),
 the following equations are valid for arbitrary elastic scattering rate of the carriers in the material.
-
+Here i present the Zimmerman formula in the form of Bimonte et. al 2010, 
+\begin{equation}
+    \frac{\sigma(\omega)}{\sigma_n} = \frac{\gamma}{\gamma - i\omega} + \frac{\delta\sigma_{BCS}}{\sigma_n}
+\label{eq:Zimmermann_tot}
+\end{equation}
+where 
+\begin{equation}
+    \delta_{BCS}(\omega) = \frac{i\gamma}{2\omega}\int_{-\infty}^{\infty}\frac{d\epsilon}{E}\tanh\left(\frac{E}{2Tk_B}\right)\left[G_{+}(\epsilon, \omega) + G_{-}(\epsilon, \omega)\right],
+\label{eq:Zimmermann_BCS}
+\end{equation}
+and $G_{\pm}$ is defined as
+\begin{equation}
+    G_{\pm}(E,\omega) =\frac{\epsilon^2Q_{\pm}(E,\omega) + \left[Q_{\pm}(E,\omega) + i\gamma\right]A_{\pm}(E,\omega)}{Q_{\pm}(E,\omega)\left[\epsilon^2 - \left(Q_{\pm}(E,\omega) + i\gamma\right)^2\right]}
+\label{eq:Zimmermann_G}
+\end{equation}
+with
+\begin{equation}
+    Q_{\pm}^2 = (E \pm \omega)^2 - \Delta^2, \quad A_{\pm} = E(E\pm\omega) + \Delta^2 \quad\text{and}\quad E = \sqrt{\epsilon^2 + \Delta^2}.
+\label{eq:Zimmermann_AQE}
+\end{equation}
+This version is very suitable for numerical integration and also valid for complex frequencies (is an extended version of 1991 Zimmermann's work).
 \subsection{Numerical integration of Zimmermann formula}
+Solve numerically the integral in Eq.~\ref{eq:Zimmermann_BCS} is a challenging task, first because the singularities are in the integration domain and not just at the edges, as it is for Eqs.~\ref{eq:MB-real_cond}~\ref{eq:MB-imag_cond}.
+And second because the square root in $Q_{\pm}$ has to be taken only on the $Img(Q)>0$ branch.
 
+The first semplification that i have done is to integrate only from zero to infinity, noting that the integrand of Eq.~\ref{eq:Zimmermann_BCS} is even, multiplying by two the integral.
+Then i have used the same change of variables done for the Mattis-Bardeen equations, and separeted the integral in different intervals such that the singularities fall at the edges of the integration's domains.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Results with BCS theory}
+\chapter{Results}
+In this chapter i present the result of the numerical evaluation of $\sigma(w)$ both with BCS theory and Eliashberg theory.
+Evaluating the complex conductivity in the strong-coupling regime requires the the solution of the Eliashberg's equations to find $Z(\omega)$ and $\Delta(\omega)$ as a function of the frequency.
+\section{Complex Conductivity from BCS theory}
 Now that we can solve Eqs.~\ref{eq:MB-real_cond} and~\ref{eq:MB-imag_cond} let's see the results for some 
 different materials and various temperatures. In particular i have tested Nb, Pb and Al.
 
@@ -390,7 +424,7 @@ To improve the accurancy of the calculations i have implemented a finite scatter
 In Fig.\ref{fig:figura_completa_Nb_fit_tau} we see a comparison between the two BCS models, Mattis-Bardeen and Zimmermann with $\gamma=150~\text{cm}^{-1}$, and the experimental data.
 
 
-\section{Two Band Model}
+\subsection{Two Band Model}
 In this section i have fitted the complex conductivity calculated with BCS theory on experimental data for $\text{MgB}_2$ with $T_c=32$~K.
 The $\text{MgB}_2$ is better descibed by a two band model 
 \begin{equation}
@@ -436,7 +470,7 @@ $T$(K) & $p$     & $\Delta_1$(meV) & $\Delta_2$(meV) & $\gamma_1(\text{cm}^{-1})
 \end{table}
 
 In Fig.~\ref{fig:Conductivity_fit_MgB2}  is plotted the complex conductivity calculated in BCS using the values in Tab.~\ref{tab:MgB2_fit_results_parameters} against the experimental data. 
-Here the weak-coupling theory works well, with the ecxeption of the real part of $\sigma$ at $T=3~$K. 
+Here the weak-coupling theory works well, with the exception of the real part of $\sigma$ at $T=3~$K. 
 This may be a limit of the model, because at $T<<T_c$ and for energies lower then $2\Delta$ the real condutctivity is pratically zero in the Mattis-Bardeen formula. 
 Because in this region there are very few thermally exited quasi-particles and the energies are too low to break Cooper's pairs.
 I have also plotted in Fig.~\ref{fig:Conductivity_vs_T_fit_MgB2} the real and imaginary parts of $\sigma$ as a function of the temperature.
@@ -484,6 +518,7 @@ I have also plotted in Fig.~\ref{fig:Conductivity_vs_T_fit_MgB2} the real and im
     \caption{Real (sx) and imaginary (dx) conductivity of $\text{MgB}_2$ as a function of $T$ compared with experimental data, errorbars are $\pm0.15$ from the plot in figure $2$ of the paper.}
 \label{fig:Conductivity_vs_T_fit_MgB2}
 \end{figure}
-
 From the results is clear that the two band model describes the conductivity of magnesium diboride better than a single band model.
+
+\section{Complex Conductivity from Eliashberg theory}
 \end{document}

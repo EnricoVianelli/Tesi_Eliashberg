@@ -44,7 +44,7 @@ function v = clean(v)
 v(~isfinite(v)) = 0;          % protegge i nodi che cadono esattamente sull'estremo (peso ~ cos t ~ 0) (sugg. claude)
 end
 
-% ---- Integrand ----
+%% ---- Integrand ----
 
 function v = Integrand(ep, w, Delta, kT, gamma)
 e2 = ep.^2;

@@ -4,5 +4,7 @@
 \contentsline {subsection}{\numberline {1.1.1}Numerical Integration of the Mattis-Bardeen formula}{2}{subsection.1.1.1}%
 \contentsline {section}{\numberline {1.2}Zimmermann formula for finite scattering rate}{3}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}Numerical integration of Zimmermann formula}{3}{subsection.1.2.1}%
-\contentsline {chapter}{\numberline {2}Results with BCS theory}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Two Band Model}{9}{section.2.1}%
+\contentsline {chapter}{\numberline {2}Results}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Complex Conductivity from BCS theory}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Two Band Model}{8}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Complex Conductivity from Eliashberg theory}{10}{section.2.2}%

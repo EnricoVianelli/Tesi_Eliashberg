@@ -1,6 +1,6 @@
 function [s1, s2] = mattis_bardeen(hw, Delta, kT)
 % MATTIS_BARDEEN  sigma1/sigma_n and sigma2/sigma_n 
-%   hw    : photon energy(ies) \hbar*\omega  (same units as Delta, kT; hw > 0)
+%   hw    : photon energy(ies) hw  (same units as Delta, kT; hw > 0)
 %   Delta : gap at the chosen temperature
 %   kT    : k_B*T (same units; kT = 0 allowed)
 %   s1,s2 : sigma1/sigma_n, sigma2/sigma_n (same size as hw)
@@ -34,7 +34,7 @@ for k = 1:numel(hw)
     % ---------- sigma1, term 2: photon-induced (only for hw > 2*Delta) ----------
     if w > 2*Delta
         a = Delta - w;  b = -Delta;
-        E  = @(t) (a+b)/2 + (b-a)/2*sin(t);
+        E  = @(t) (a+b)/2 + (b-a)/2*sin(t);     % trasformation to avoid sing at int edges
         g2 = @(t) th(E(t)+w) .* N(E(t)) ./ ( sqrt(Delta - E(t)) .* sqrt(E(t) + w + Delta) );
         s1(k) = s1(k) - 1/w * integral(g2, -pi/2, pi/2, opts{:});
     end
