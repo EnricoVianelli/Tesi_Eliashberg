@@ -12,9 +12,10 @@ w = w_grid(:); D = D(:); Z = Z(:);
 N = numel(w);
 h = w(end)/(N-1); % grid step
 
-% --- sqrt branch Im(s) >= 0 and n, a, epsilon on the grid ---
+% --- sqrt branch Re(s) >= 0 and n, a, epsilon on the grid ---
 s = sqrt(w.^2 - D.^2);
-s(imag(s) < 0) = -s(imag(s) < 0);
+idx = real(s) < 0;
+s(idx) = -s(idx);
 n = w ./ s;
 a = D ./ s;
 e = Z .* s;
@@ -52,13 +53,13 @@ for q = 1:numel(m_all)
     den_m2 = e(J21) - conj(e(K21)) + 2i*gamma;
     F2 = (fermi(x2) - fermi(x2 + om)).* (A2./den_p2 - B2./den_m2);
     F3 = th(om + x2).* real(A2./den_p2);
-
+    
     I = h*( trapz(F1) + trapz(F2) - trapz(F3) - trapz(F4) );
     sigma(q) = f_pl^2/(4*pi*1i*om) * I;
 end
-
+disp(max(abs(w_out - w_grid(m_all+1))))   % deve essere ~1e-5 o meno
 if toCGS
-    sigma = sigma * 1.519267e12/8.98755e11;      % meV/hbar -> s^-1 -> (Ohm cm)^-1
+    sigma = sigma/(6.582119569e-13*8.98755e11);%1.519267e12/8.98755e11;      % meV/hbar(meV*s) -> 1s^-1 -> (Ohm cm)^-1/(8.98755e11)
 end
 if nargout < 3
     s1 = sigma;

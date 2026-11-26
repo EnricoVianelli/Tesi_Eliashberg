@@ -1,4 +1,4 @@
-\documentclass[a4paper,11pt]{book}
+\documentclass[a4paper,10pt]{book}
 
 % Essential packages
 \usepackage[utf8]{inputenc} % UTF-8 encoding
@@ -91,9 +91,11 @@
 
 \mainmatter % end of roman page numbering
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%    CHAPTER BCS    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{BCS theory}
-
 ...BCS SHORT REVIEW
 
 \section{Mattis Bardeen formula}
@@ -182,6 +184,8 @@ we can rewrite Eq.~\ref{eq:gen_form_I2_I3} as
 And the singularities have been removed.
 Now we can integrate numerically with the standard methods in MATLAB, personally i have used the function \texttt{"integral()"} which employs the Simpson algorithms.
 
+%%%%%%%%%%%%%%%%%%%%%%%  Zimmermann  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Zimmermann formula for finite scattering rate}
 
 The Zimmerman forrmula is a generalization of the Mattis Bardeen equations for finite scattering time $\tau$, this is 
@@ -209,18 +213,147 @@ with
 \label{eq:Zimmermann_AQE}
 \end{equation}
 This version is very suitable for numerical integration and also valid for complex frequencies (is an extended version of 1991 Zimmermann's work).
+
 \subsection{Numerical integration of Zimmermann formula}
 Solve numerically the integral in Eq.~\ref{eq:Zimmermann_BCS} is a challenging task, first because the singularities are in the integration domain and not just at the edges, as it is for Eqs.~\ref{eq:MB-real_cond}~\ref{eq:MB-imag_cond}.
 And second because the square root in $Q_{\pm}$ has to be taken only on the $Img(Q)>0$ branch.
 
-The first semplification that i have done is to integrate only from zero to infinity, noting that the integrand of Eq.~\ref{eq:Zimmermann_BCS} is even, multiplying by two the integral.
+The first semplification is to integrate only from zero to infinity, noting that the integrand of Eq.~\ref{eq:Zimmermann_BCS} is even, and multiplying by two the integral.
 Then i have used the same change of variables done for the Mattis-Bardeen equations, and separeted the integral in different intervals such that the singularities fall at the edges of the integration's domains.
+The change of variables are needed to cancel out singularities at the edges of integration.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%          CHAPTER ELIASHBERG    %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Eliashberg theory}
+...ELIASHBERG SHORT REVIEW
+
+\section{Nam formula for complex conductivity}
+In 1967 Nam derived a formula for the complex conductivity in the Eliashberg theory framework [ref],
+with the Green's functions formalism and perturbation theory. Here i present the equation obtained by Nam in
+a form more suitable for numerical integration, as given by [refPaperMaksimov]:
+
+\begin{equation}
+    \begin{split}
+        \sigma(\omega) = & \frac{\omega_{pl}^{2}}{4\pi i\omega} \cdot \Biggl\{ \int_{0}^{\omega/2} d\omega^{\prime} \left[ f(\omega^{\prime}) - f(\omega^{\prime}-\omega) \right] \times \\
+        & \times \left[ \frac{1 + n(\omega-\omega^{\prime})n(\omega^{\prime}) - a(\omega-\omega^{\prime})a(\omega^{\prime})}{\epsilon(\omega-\omega^{\prime}) + \epsilon(\omega^{\prime}) + 2i\gamma_{imp}} - \frac{1 - n(\omega-\omega^{\prime})n^{*}(\omega^{\prime}) + a(\omega-\omega^{\prime})a^{*}(\omega^{\prime})}{\epsilon(\omega-\omega^{\prime}) - \epsilon^{*}(\omega^{\prime}) + 2i\gamma_{imp}} \right] \\
+        & + \int_{0}^{\infty} d\omega^{\prime} \left[ f(\omega^{\prime}) - f(\omega^{\prime}+\omega) \right] \times \\
+        & \times \left[ \frac{1 - n(\omega+\omega^{\prime})n(\omega^{\prime}) - a(\omega+\omega^{\prime})a(\omega^{\prime})}{\epsilon(\omega+\omega^{\prime}) + \epsilon(\omega^{\prime}) + 2i\gamma_{imp}} - \frac{1 + n(\omega+\omega^{\prime})n^{*}(\omega^{\prime}) + a(\omega+\omega^{\prime})a^{*}(\omega^{\prime})}{\epsilon(\omega+\omega^{\prime}) - \epsilon^{*}(\omega^{\prime}) + 2i\gamma_{imp}} \right] \\
+        & - \int_{0}^{\infty} d\omega^{\prime} \tanh\left(\frac{\omega+\omega^{\prime}}{2T}\right) \operatorname{Re} \left[\frac{1 - n(\omega+\omega^{\prime})n(\omega^{\prime}) - a(\omega+\omega^{\prime})a(\omega^{\prime})}{\epsilon(\omega+\omega^{\prime}) + \epsilon(\omega^{\prime}) + 2i\gamma_{imp}} \right] \\
+        & - \int_{0}^{\omega/2} d\omega^{\prime} \tanh\left(\frac{\omega-\omega^{\prime}}{2T}\right) \operatorname{Re} \left[ \frac{1 - n(\omega-\omega^{\prime})n^{*}(\omega^{\prime}) + a(\omega-\omega^{\prime})a^{*}(\omega^{\prime})}{\epsilon(\omega-\omega^{\prime}) - \epsilon^{*}(\omega^{\prime}) + 2i\gamma_{imp}} \right] \Biggr\},
+    \end{split}
+\label{eq:Conductivity_Nam_MAksimov}
+\end{equation}
+where 
+\begin{equation}
+    \begin{split}
+        & \epsilon(\omega) = Z(\omega)\sqrt{\omega^2  - \Delta(\omega)^2},\\
+        & a(\omega) = \frac{\Delta(\omega)}{\sqrt{\omega^2 - \Delta(\omega)^2}} \quad \text{and} \\
+        & n(\omega) = \frac{\omega}{\sqrt{\omega^2 - \Delta(\omega)^2}}.
+    \end{split}
+\label{eq:ane_Nam}
+\end{equation}
+The star apex stands for complex conjugate, and $f$ is the Fermi-Dirac distribution.
+\subsection{Numerical integration of Nam's formula}
+Evaluating Eq.~\ref{eq:Conductivity_Nam_MAksimov} is straightforward once the frequency grid is sufficiently fine and the analytical continuation is handled consistently. 
+In particular, care must be taken to choose the branch of $s(\omega) = \sqrt{\omega^2 - \Delta^2(\omega)}$ 
+with $\operatorname{Re}[s(\omega)] \ge 0$ (and $\omega > 0$), 
+which ensures $\operatorname{Re}[n(\omega)] > 0$ since $\operatorname{Re}[n(\omega)]$ corresponds 
+to the normalized quasiparticle density of states.
+
+After solving the Eliashberg equations at a fixed temperature $T$, we obtain a uniform frequency 
+grid $\omega_k = (k-1)h$ (in $\text{meV}$, 
+with step $h$) together with the corresponding complex gap $\Delta(\omega_k)$ 
+and renormalization function $Z(\omega_k)$. 
+For each target frequency in $\omega_{\text{req}}$ (where we evaluate $\sigma$), 
+the code finds an $\omega$ to an even multiple of $h$ on the grid (so that $\omega/2$ also falls on 
+a grid node) and evaluates the integrands over the grid points 
+spanning $[0, \omega/2]$ and $[0, \omega_{\max} - \omega]$. 
+The integrals are computed numerically in MATLAB using the trapezoidal rule (\texttt{trapz}) 
+with parameters $\omega_{\text{pl}}$ and $\gamma_{\text{imp}}$, 
+and the resulting complex conductivity $\sigma(\omega)$ is converted from $\text{meV}$ to $(\Omega\cdot\text{cm})^{-1}$ dividing by $\hbar(meV)$ and $c^2/10^9$.
+\lstset{basicstyle=\ttfamily\small}
+\begin{lstlisting}
+function [w_out, s1, s2] = eliashberg_nam(w_grid, D, Z, kT, gamma, f_pl, w_req, toCGS)
+
+% w_grid     : grid [meV], w(k) = (k-1)*h uniform with integer k as in NbT05b.dat
+% w_req  : freq. at which sigma will be calculated [meV] 
+
+if nargin < 8, toCGS = true; end
+w = w_grid(:); D = D(:); Z = Z(:);
+N = numel(w);
+h = w(end)/(N-1); % grid step
+
+% --- sqrt branch Re(s) >= 0 and n, a, epsilon on the grid ---
+s = sqrt(w.^2 - D.^2);
+idx = real(s) < 0;
+s(idx) = -s(idx);
+n = w ./ s;
+a = D ./ s;
+e = Z .* s;
+
+if kT > 0, th = @(x) tanh(x/(2*kT)); else, th = @(x) sign(x); end
+fermi = @(x) 0.5*(1 - th(x));
+% find even multiple of h in w_grid ~ w_req for integ. in [0,w_req/2] (error 2*h)
+m_all = max(2*round(w_req(:)/(2*h)), 2);      
+w_out  = m_all*h;                             % m*h = w_req
+sigma   = zeros(numel(m_all), 1);
+
+for q = 1:numel(m_all)
+    m  = m_all(q); 
+    om = m*h;   
+    if m >= N, sigma(q) = NaN; continue; end
+
+    % ---- integrals on [0, om/2]: k = 0,...,m/2, (om-x) -> index m-k ----
+    K  = (0:m/2).';   J = m - K;   
+    x = K*h;                             % x = w' integ variable
+    K1 = K+1;  J1 = J+1;                 % indices
+    A  = 1 + n(J1).*n(K1) - a(J1).*a(K1);
+    B  = 1 - n(J1).*conj(n(K1)) + a(J1).*conj(a(K1));
+    den_p = e(J1) + e(K1) + 2i*gamma;
+    den_m = e(J1) - conj(e(K1)) + 2i*gamma;
+    F1 = (fermi(x) - fermi(x - om)).* (A./den_p - B./den_m);
+    F4 = th(om - x).* real(B./den_m);
+
+    % ---- integrals on [0, w(end)-om]:(om+x) -> index m+k ----
+    K2 = (0:N-1-m).';  J2 = m + K2;  
+    x2 = K2*h;  
+    K21 = K2+1;  J21 = J2+1;
+    A2 = 1 - n(J21).*n(K21)- a(J21).*a(K21);
+    B2 = 1 + n(J21).*conj(n(K21)) + a(J21).*conj(a(K21));
+    den_p2 = e(J21) + e(K21) + 2i*gamma;
+    den_m2 = e(J21) - conj(e(K21)) + 2i*gamma;
+    F2 = (fermi(x2) - fermi(x2 + om)).* (A2./den_p2 - B2./den_m2);
+    F3 = th(om + x2).* real(A2./den_p2);
+    
+    I = h*( trapz(F1) + trapz(F2) - trapz(F3) - trapz(F4) );
+    sigma(q) = f_pl^2/(4*pi*1i*om) * I;
+end
+disp(max(abs(w_out - w_grid(m_all+1))))   % deve essere ~1e-5 o meno
+if toCGS
+    % meV/hbar(meV*s) -> 1s^-1 -> (Ohm cm)^-1/(8.98755e11)
+    sigma = sigma/(6.582119569e-13*8.98755e11);%1.519267e12/8.98755e11;     
+end
+if nargout < 3
+    s1 = sigma;
+else
+    s1 = real(sigma);  s2 = imag(sigma);
+end
+end
+\end{lstlisting}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%          CHAPTER RESULTS     %%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter{Results}
 In this chapter i present the result of the numerical evaluation of $\sigma(w)$ both with BCS theory and Eliashberg theory.
 Evaluating the complex conductivity in the strong-coupling regime requires the the solution of the Eliashberg's equations to find $Z(\omega)$ and $\Delta(\omega)$ as a function of the frequency.
+
+%%%%%%%%%%%%%%%%%%%%%  BCS  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Complex Conductivity from BCS theory}
+
 Now that we can solve Eqs.~\ref{eq:MB-real_cond} and~\ref{eq:MB-imag_cond} let's see the results for some 
 different materials and various temperatures. In particular i have tested Nb, Pb and Al.
 
@@ -520,5 +653,37 @@ I have also plotted in Fig.~\ref{fig:Conductivity_vs_T_fit_MgB2} the real and im
 \end{figure}
 From the results is clear that the two band model describes the conductivity of magnesium diboride better than a single band model.
 
+%%%%%%%%%%%%%%%%  ELIASHBERG  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Complex Conductivity from Eliashberg theory}
+I have computed the complex conductivity of Nb at $T=4.5~$K and $T_c = 8.31~$K, for $30$ points between $5-30~\text{cm}^-1$.
+I used $\omega_{pl} = 9200~$meV from the paper, and $\gamma_{imp} \simeq 23.34~\text{meV} \simeq 188.2~\text{cm}^{-1}$ obtained by 
+$\rho_0 = 4.1\cdot10^{-6}~\Omega\cdot\text{cm}$.
+
+Looking at Fig.~\ref{fig:Conductivity_Eliashberg_Nb_film} we note that my implementation gives quite similar results to the
+paper's curves with some discrepancies. In particular for $\sigma_1$ the minimum falls to a frequency $\sim 1~\text{cm}^{-1}$ higher than the author's result and remains under the black curve from that frequency, 
+$\sigma_2$ is higher at low energies and lower at higher frequencies. This might be due to my the parameters choice. 
+\begin{figure}[!h]
+    \centering
+    % Sotto-figura di SINISTRA
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Elbg_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_El_cond_Nb_film}
+    \end{subfigure}
+
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Elbg_Nb_imm_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__El_cond_Nb_film}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (upper-panel) and imaginary (lower-panel) conductivity of Nb. Red triangles are experimental data, blue-dotted curves are calculations from my code and black-dotted curves are calculations from the paper.}
+\label{fig:Conductivity_Eliashberg_Nb_film}
+\end{figure}
+
 \end{document}

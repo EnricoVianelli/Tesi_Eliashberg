@@ -46,4 +46,4 @@ title(sprintf('Conductivity for T = %g T_c', tr));
 legend(h_legenda, nomi_legenda, 'Location', 'best', 'FontSize', 16); 
 grid on;
 set(gca, 'FontSize', 16) 
-exportgraphics(gcf, 'BCS_Comparison_0.8Tc.pdf', 'ContentType', 'vector'); % meglio di print
+%exportgraphics(gcf, 'BCS_Comparison_0.8Tc.pdf', 'ContentType', 'vector'); % meglio di print

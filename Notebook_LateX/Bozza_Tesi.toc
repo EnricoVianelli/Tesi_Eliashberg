@@ -1,10 +1,13 @@
 \babel@toc {english}{}\relax 
 \contentsline {chapter}{\numberline {1}BCS theory}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Mattis Bardeen formula}{1}{section.1.1}%
-\contentsline {subsection}{\numberline {1.1.1}Numerical Integration of the Mattis-Bardeen formula}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Numerical Integration of the Mattis-Bardeen formula}{1}{subsection.1.1.1}%
 \contentsline {section}{\numberline {1.2}Zimmermann formula for finite scattering rate}{3}{section.1.2}%
 \contentsline {subsection}{\numberline {1.2.1}Numerical integration of Zimmermann formula}{3}{subsection.1.2.1}%
-\contentsline {chapter}{\numberline {2}Results}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Complex Conductivity from BCS theory}{5}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Two Band Model}{8}{subsection.2.1.1}%
-\contentsline {section}{\numberline {2.2}Complex Conductivity from Eliashberg theory}{10}{section.2.2}%
+\contentsline {chapter}{\numberline {2}Eliashberg theory}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Nam formula for complex conductivity}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Numerical integration of Nam's formula}{6}{subsection.2.1.1}%
+\contentsline {chapter}{\numberline {3}Results}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Complex Conductivity from BCS theory}{9}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Two Band Model}{13}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}Complex Conductivity from Eliashberg theory}{14}{section.3.2}%
