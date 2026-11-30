@@ -14,8 +14,10 @@ h = w(end)/(N-1); % grid step
 
 % --- sqrt branch Re(s) >= 0 and n, a, epsilon on the grid ---
 s = sqrt(w.^2 - D.^2);
-idx = real(s) < 0;
-s(idx) = -s(idx);
+%idx = real(s) < 0;
+%s(idx) = -s(idx);
+neg = real(s) < 0 | (abs(real(s)) <= eps*abs(s) & imag(s) < 0);
+s(neg) = -s(neg);
 n = w ./ s;
 a = D ./ s;
 e = Z .* s;
@@ -57,9 +59,10 @@ for q = 1:numel(m_all)
     I = h*( trapz(F1) + trapz(F2) - trapz(F3) - trapz(F4) );
     sigma(q) = f_pl^2/(4*pi*1i*om) * I;
 end
-disp(max(abs(w_out - w_grid(m_all+1))))   % deve essere ~1e-5 o meno
-if toCGS
-    sigma = sigma/(6.582119569e-13*8.98755e11);%1.519267e12/8.98755e11;      % meV/hbar(meV*s) -> 1s^-1 -> (Ohm cm)^-1/(8.98755e11)
+%disp(max(abs(w_out - w_grid(m_all+1))))   % <= ~1e-5 
+
+if toCGS   % meV/hbar(meV*s) -> 1s^-1 -> (Ohm cm)^-1/(8.98755e11)
+    sigma = sigma/(6.582119569e-13*8.98755e11);%1.519267e12/8.98755e11;    
 end
 if nargout < 3
     s1 = sigma;

@@ -4,7 +4,7 @@ kB = 0.08617;    % kB in meV/K
 kT = kB*T;       
 f_pl = 9200;     % plasma freq in meV from Maksimov paper
 Tc = 8.31;       % in K
-gamma = 46.68/2; %150*0.123984;     % in meV ?
+gamma = 46.68/2; %150*0.123984;     % [meV] from rho_0 in paper (Be careful gamma_imp in paper is defined as g_imp/2)
 
 % Extraction of w grid, Z(w) and D(w) 
 d = readmatrix('NbT05b.dat', 'NumHeaderLines', 1);   % w Z1 Z2 D1 D2
@@ -16,11 +16,15 @@ D = d(:,4) + 1i*d(:,5);
 w_req = linspace(5.74551, 30, 30);              % freq. to evaluate sigma in cm^-1 
 w_req = w_req * 0.123984;                       % conv in meV
 [wo, s1, s2] = eliashberg_nam(w, D, Z, kT, gamma, f_pl, w_req);
+[wo_v2, s1_v2, s2_v2, info] = eliashberg_nam_hybrid(w, D, Z, kT, gamma, f_pl, w_req);
+
+% check difference
+%disp(info)
+%s_trap = s1 + 1i*s2;
+%s_GL = s1_v2 + 1i*s2_v2;
+%disp(max(abs(s_trap - s_GL)));
 
 % extract papers results
-%T_list = [4.5 6 7.5 8 8.2];
-%clean_wpd_csv('raw_Nb_eliashberg_real_cond.csv', 'Nb_eliashberg_real_cond.csv', T_list);
-%clean_wpd_csv('raw_Nb_eliashberg_img_cond.csv', 'Nb_eliashberg_img_cond.csv', T_list);
 Re = readtable('Nb_eliashberg_real_cond.csv'); Im = readtable('Nb_eliashberg_img_cond.csv');
 
 % extract Nb data Pronin
@@ -33,6 +37,7 @@ figure
 set(gca, 'FontSize', 18)
 hold on
 plot(wo*8.065556846, s1*1e-5,'--*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'My code'); % 1 meV = 8.0655 cm^-1
+plot(wo_v2*8.065556846, s1_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'My code 2'); % 1 meV = 8.0655 cm^-1
 idx_exp = abs(s1_data.T - 4.5) < 1e-6;
 idx_paper = abs(Re.T - 4.5) < 1e-6;
 if any(idx_exp)
@@ -41,7 +46,6 @@ if any(idx_exp)
 end
 grid on
 title(sprintf('Real part Conductivity of Nb ($T_c=%.2f~$K)',Tc ), 'Interpreter', 'latex')
-%ylim([-0.1 1.5])
 xlabel('Frequency (cm^{-1})'); 
 %ylabel('\sigma_1/\sigma_n (\omega)');
 ylabel('\sigma_1(10^5\Omega^{-1}cm^{-1})')
@@ -53,6 +57,7 @@ file_name_img = ['Elbg_Nb_imm_cond_', num2str(T), 'K.pdf'];
 figure
 hold on
 plot(wo*8.065556846, s2*1e-5, '--*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'My code'); % 1 meV = 8.0655 cm^-1
+plot(wo_v2*8.065556846, s2_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'My code 2'); % 1 meV = 8.0655 cm^-1
 idx_exp = abs(s2_data.T - 4.5) < 1e-6;
 idx_paper = abs(Im.T - 4.5) < 1e-6;
 if any(idx_exp)
@@ -61,7 +66,6 @@ if any(idx_exp)
 end
 grid on
 title(sprintf('Imaginary part Conductivity of Nb ($T_c=%.2f~$K)',Tc ), 'Interpreter', 'latex')
-%ylim([-0.1 4])
 xlabel('Frequency (cm^{-1})'); 
 %ylabel('\sigma_2/\sigma_n (\omega)');
 ylabel('\sigma_2(10^5\Omega^{-1}cm^{-1})')
