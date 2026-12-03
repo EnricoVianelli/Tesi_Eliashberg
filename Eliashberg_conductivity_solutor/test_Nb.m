@@ -15,7 +15,7 @@ D = d(:,4) + 1i*d(:,5);
 % Call function
 w_req = linspace(5.74551, 30, 30);              % freq. to evaluate sigma in cm^-1 
 w_req = w_req * 0.123984;                       % conv in meV
-[wo, s1, s2] = eliashberg_nam(w, D, Z, kT, gamma, f_pl, w_req);
+[wo, s1, s2] =  eliashberg_nam(w, D, Z, kT, gamma, f_pl, w_req);
 [wo_v2, s1_v2, s2_v2, info] = eliashberg_nam_hybrid(w, D, Z, kT, gamma, f_pl, w_req);
 
 % check difference
@@ -36,8 +36,8 @@ file_name_real = ['Elbg_Nb_real_cond_', num2str(T), 'K.pdf'];
 figure
 set(gca, 'FontSize', 18)
 hold on
-plot(wo*8.065556846, s1*1e-5,'--*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'My code'); % 1 meV = 8.0655 cm^-1
-plot(wo_v2*8.065556846, s1_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'My code 2'); % 1 meV = 8.0655 cm^-1
+plot(wo*8.065556846, s1*1e-5,'-*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'Trapz'); % 1 meV = 8.0655 cm^-1
+plot(wo_v2*8.065556846, s1_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'Hybrid'); % 1 meV = 8.0655 cm^-1
 idx_exp = abs(s1_data.T - 4.5) < 1e-6;
 idx_paper = abs(Re.T - 4.5) < 1e-6;
 if any(idx_exp)
@@ -56,8 +56,8 @@ legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
 file_name_img = ['Elbg_Nb_imm_cond_', num2str(T), 'K.pdf'];
 figure
 hold on
-plot(wo*8.065556846, s2*1e-5, '--*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'My code'); % 1 meV = 8.0655 cm^-1
-plot(wo_v2*8.065556846, s2_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'My code 2'); % 1 meV = 8.0655 cm^-1
+plot(wo*8.065556846, s2*1e-5, '-*', 'Color', 'b', 'LineWidth', 1.5, 'DisplayName', 'Trapz'); % 1 meV = 8.0655 cm^-1e-
+plot(wo_v2*8.065556846, s2_v2*1e-5,'--*', 'Color', 'r', 'LineWidth', 1.5, 'DisplayName', 'Hybrid'); % 1 meV = 8.0655 cm^-1
 idx_exp = abs(s2_data.T - 4.5) < 1e-6;
 idx_paper = abs(Im.T - 4.5) < 1e-6;
 if any(idx_exp)

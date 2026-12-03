@@ -1,5 +1,5 @@
 % Parameters
-Tc     = 8.3;                           % K
+Tc     = 8.31;                           % K
 kB     = 0.08617;                       % meV/K
 alpha = 4.1;                           % coupling 2*D0/KbTc
 Delta0 = 0.5*alpha*kB*Tc;               % meV, BCS weak coupling
@@ -66,7 +66,7 @@ xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_1(10^5\Omega^{-1}cm^{-1})')
 set(gca, 'FontSize', 18)
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-exportgraphics(gcf, 'BCS_Nb_real_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');
+%exportgraphics(gcf, 'BCS_Nb_real_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');
 
 
 % Plotting imaginary part -----------------------------------
@@ -96,4 +96,4 @@ xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_2(10^5\Omega^{-1}cm^{-1})')
 set(gca, 'FontSize', 18)
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-exportgraphics(gcf, 'BCS_Nb_imm_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');
+%exportgraphics(gcf, 'BCS_Nb_imm_cond_finite_tau_diffT_conv_units_fitexp.pdf', 'ContentType', 'vector');

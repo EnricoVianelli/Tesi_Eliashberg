@@ -230,7 +230,7 @@ The change of variables are needed to cancel out singularities at the edges of i
 ...ELIASHBERG SHORT REVIEW
 
 \section{Nam formula for complex conductivity}
-In 1967 Nam derived a formula for the complex conductivity in the Eliashberg theory framework [ref],
+In 1967 Nam derived a formula for the complex conductivity in the Eliashberg's theory framework [refNam],
 with the Green's functions formalism and perturbation theory. Here i present the equation obtained by Nam in
 a form more suitable for numerical integration, as given by [refPaperMaksimov]:
 
@@ -243,7 +243,7 @@ a form more suitable for numerical integration, as given by [refPaperMaksimov]:
         & - \int_{0}^{\infty} d\omega^{\prime} \tanh\left(\frac{\omega+\omega^{\prime}}{2T}\right) \operatorname{Re} \left[\frac{1 - n(\omega+\omega^{\prime})n(\omega^{\prime}) - a(\omega+\omega^{\prime})a(\omega^{\prime})}{\epsilon(\omega+\omega^{\prime}) + \epsilon(\omega^{\prime}) + 2i\gamma_{imp}} \right] \\
         & - \int_{0}^{\omega/2} d\omega^{\prime} \tanh\left(\frac{\omega-\omega^{\prime}}{2T}\right) \operatorname{Re} \left[ \frac{1 - n(\omega-\omega^{\prime})n^{*}(\omega^{\prime}) + a(\omega-\omega^{\prime})a^{*}(\omega^{\prime})}{\epsilon(\omega-\omega^{\prime}) - \epsilon^{*}(\omega^{\prime}) + 2i\gamma_{imp}} \right] \Biggr\},
     \end{split}
-\label{eq:Conductivity_Nam_MAksimov}
+\label{eq:Conductivity_Nam_Maksimov}
 \end{equation}
 where 
 \begin{equation}
@@ -255,24 +255,60 @@ where
 \label{eq:ane_Nam}
 \end{equation}
 The star apex stands for complex conjugate, and $f$ is the Fermi-Dirac distribution.
+
 \subsection{Numerical integration of Nam's formula}
-Evaluating Eq.~\ref{eq:Conductivity_Nam_MAksimov} is straightforward once the frequency grid is sufficiently fine and the analytical continuation is handled consistently. 
-In particular, care must be taken to choose the branch of $s(\omega) = \sqrt{\omega^2 - \Delta^2(\omega)}$ 
-with $\operatorname{Re}[s(\omega)] \ge 0$ (and $\omega > 0$), 
-which ensures $\operatorname{Re}[n(\omega)] > 0$ since $\operatorname{Re}[n(\omega)]$ corresponds 
+Evaluating Eq.~\ref{eq:Conductivity_Nam_Maksimov} is straightforward once the frequency grid is sufficiently fine and the analytical continuation is handled consistently.
+In particular, care must be taken to choose the branch of $s(\omega) = \sqrt{\omega^2 - \Delta^2(\omega)}$
+with $\operatorname{Re}[s(\omega)] \ge 0$ (and $\omega > 0$),
+which ensures $\operatorname{Re}[n(\omega)] > 0$ since $\operatorname{Re}[n(\omega)]$ corresponds
 to the normalized quasiparticle density of states.
 
-After solving the Eliashberg equations at a fixed temperature $T$, we obtain a uniform frequency 
-grid $\omega_k = (k-1)h$ (in $\text{meV}$, 
-with step $h$) together with the corresponding complex gap $\Delta(\omega_k)$ 
-and renormalization function $Z(\omega_k)$. 
-For each target frequency in $\omega_{\text{req}}$ (where we evaluate $\sigma$), 
-the code finds an $\omega$ to an even multiple of $h$ on the grid (so that $\omega/2$ also falls on 
-a grid node) and evaluates the integrands over the grid points 
-spanning $[0, \omega/2]$ and $[0, \omega_{\max} - \omega]$. 
-The integrals are computed numerically in MATLAB using the trapezoidal rule (\texttt{trapz}) 
-with parameters $\omega_{\text{pl}}$ and $\gamma_{\text{imp}}$, 
-and the resulting complex conductivity $\sigma(\omega)$ is converted from $\text{meV}$ to $(\Omega\cdot\text{cm})^{-1}$ dividing by $\hbar(meV)$ and $c^2/10^9$.
+A second point concerns the square roots appearing in Eqs.~\ref{eq:ane_Nam}.
+The functions $n(\omega)=\omega/s(\omega)$ and $a(\omega)=\Delta(\omega)/s(\omega)$ are in principle
+singular, and so are the energy $\varepsilon(\omega)=Z(\omega)\,s(\omega)$ entering the denominators,
+wherever $s(\omega)=0$. This requires
+$\omega^2-\Delta^2(\omega)=0$, i.e.\ both its real and imaginary parts must vanish simultaneously,
+\begin{equation}
+  \operatorname{Re}\!\left[\omega^2-\Delta^2\right]=\omega^2-\Delta_1^2+\Delta_2^2=0,
+  \qquad
+  \operatorname{Im}\!\left[\omega^2-\Delta^2\right]=-2\Delta_1\Delta_2=0 ,
+\end{equation}
+with $\Delta=\Delta_1+i\Delta_2$. The second condition is satisfied only if $\Delta_2=0$ exactly
+at the frequency $\omega=\Delta_1$ where the first one holds. Since the solution of the Eliashberg
+equations at finite temperature has a finite imaginary part of the gap function (due to
+inelastic electron-phonon scattering), this practically never happens: $s(\omega)$ never vanishes,
+and $n(\omega)$ and $a(\omega)$ remain finite at all frequencies (if $\omega >0$ and real). What one finds instead, close to the
+gap edge $\omega\simeq\Delta_1$, is a sharp but finite peak of $|n|$ and $|a|$, of height
+$\sim\omega/\sqrt{2|\Delta_1\Delta_2|}$ and half-width $\sim|\Delta_2|$ in frequency.
+These are therefore \emph{not} true singularities of the integrands.
+
+The same holds for the denominators of the integrands. Both
+$\varepsilon(\omega-\omega')+\varepsilon(\omega')+2i\gamma_{\rm imp}$ and
+$\varepsilon(\omega-\omega')-\varepsilon^*(\omega')+2i\gamma_{\rm imp}$
+(and the analogous ones with $\omega+\omega'$) have the same imaginary part,
+\begin{equation}
+  \operatorname{Im}[\varepsilon(\omega_1)]+\operatorname{Im}[\varepsilon(\omega_2)]+2\gamma_{\rm imp},
+\end{equation}
+where $\omega_{1,2}$ are the two frequencies entering the given term. For the physical branch
+$\operatorname{Im}\,\varepsilon(\omega)\ge 0$ (dissipation), so this quantity is bounded from below by
+$2\gamma_{\rm imp}>0$, and the denominators can vanish only in the clean limit $\gamma_{\rm imp}=0$.
+Thus, thanks to the complex nature of $\Delta(\omega)$ and to the presence of impurity scattering,
+the integrands are smooth functions with no poles on the integration path.
+Their only difficulty is the near-singular behaviour at the gap edge described above, which a
+uniform grid with step $h$ resolves correctly as long as the peak width is not smaller than $h$.
+
+After solving the Eliashberg equations at fixed temperature $T$, we obtain a uniform frequency
+grid $\omega_k = (k-1)h$ (in $\text{meV}$,
+with step $h$) together with the corresponding complex gap $\Delta(\omega_k)$
+and renormalization function $Z(\omega_k)$.
+For each target frequency in $\omega_{\text{req}}$ (where we evaluate $\sigma$),
+the code rounds $\omega$ to the nearest even multiple of $h$ on the grid (so that $\omega/2$ also falls on
+a grid node) and evaluates the integrands over the grid points
+spanning $[0, \omega/2]$ and $[0, \omega_{\max} - \omega]$.
+The integrals are computed numerically in MATLAB using the trapezoidal rule (\texttt{trapz})
+with parameters $\omega_{\text{pl}}$ and $\gamma_{\text{imp}}$,
+and the resulting complex conductivity $\sigma(\omega)$ is converted from $\text{meV}$ to $(\Omega\cdot\text{cm})^{-1}$
+by dividing by $\hbar\,[\text{meV}\cdot\text{s}]$ and by $c^2/10^9$ ($\text{s}^{-1}\rightarrow (\Omega\cdot\text{cm})^{-1}$).
 \lstset{basicstyle=\ttfamily\small}
 \begin{lstlisting}
 function [w_out, s1, s2] = eliashberg_nam(w_grid, D, Z, kT, gamma, f_pl, w_req, toCGS)
@@ -287,8 +323,8 @@ h = w(end)/(N-1); % grid step
 
 % --- sqrt branch Re(s) >= 0 and n, a, epsilon on the grid ---
 s = sqrt(w.^2 - D.^2);
-idx = real(s) < 0;
-s(idx) = -s(idx);
+neg = real(s) < 0 | (abs(real(s)) <= eps*abs(s) & imag(s) < 0);
+s(neg) = -s(neg);
 n = w ./ s;
 a = D ./ s;
 e = Z .* s;
@@ -342,6 +378,65 @@ else
 end
 end
 \end{lstlisting}
+
+\subsubsection*{Hybrid implementation: \texttt{eliashberg\_nam\_hybrid.m}}
+The trapezoidal rule on the native grid is accurate as long as the peak of $|n|$ and $|a|$ at the
+gap edge is resolved by the grid, i.e.\ as long as its half-width, $\sim|\Delta_2|$, is not much smaller than $h$.
+To deal also with the opposite case (e.g.\ very small $\operatorname{Im}[\Delta]$ at low temperature),
+the integration is performed by a single function, \texttt{eliashberg\_nam\_hybrid}, which first
+checks for near-singular points and then selects between two integration schemes.
+
+\paragraph{1. Detection of near-singular points.}
+Let $z(\omega)=\omega^2-\Delta^2(\omega)$, so that $s=\sqrt{z}$.
+The near-singular points are the zeros of $\operatorname{Re}[z(\omega)]$, where $|s|$ is minimal.
+A grid point $\omega_k>0$ is a candidate if its distance from the zero, estimated as
+$|\operatorname{Re}[z(\omega_k)]|/(2\omega_k)$ (the slope of $\operatorname{Re}[z]$ is $\simeq 2\omega$), is smaller than $r\cdot h$.
+With $r\gtrsim 0.5$ at least one grid point is a candidate for each zero, so no zero is missed (the default is $r=0.6$). 
+Each candidate is then refined by minimizing $|\operatorname{Re}[z]|$ on cubic splines
+of $\Delta$ between its two neighbouring nodes, and duplicates closer than $r \cdot h$ are discarded.
+At each zero $E_j$ we define
+\begin{equation}
+  width_j=\frac{|\operatorname{Im}[z(E_j)]|}{2E_j}\simeq|\operatorname{Im}[\Delta(E_j)]|,
+\end{equation}
+which is the half-width of the peak of $|n|$ (whose height is $E_j/\sqrt{|\operatorname{Im}[z(E_j)]|}$).
+
+\paragraph{2. Choice of the method.}
+If $width_j\ge \eta \cdot h$ for all $j$ (default $\eta=1$) the peaks are resolved by the grid and the
+original scheme with trapezoidal rule on the grid nodes is used. If at least one $width_j<\eta\,h$ the code switches to the
+interpolation scheme described below. The method can also be forced by the user. 
+
+\paragraph{3. Interpolation scheme.}
+\begin{enumerate}
+  \item \emph{Interpolation.} $Z$ and $\Delta$ are interpolated with cubic splines. 
+  With the splines $n,a,\varepsilon$ can be evaluated at any frequency, so the requested frequencies no longer needs to be a grid node
+  and no rounding is introduced.
+  \item \emph{Splitting of the domain.} The integrals of Eq.~\ref{eq:Conductivity_Nam_Maksimov} are grouped in two sets
+  with common nodes: the terms on $[0,\omega/2]$ (arguments $\omega'$ and $\omega-\omega'$) and those on
+  $[0,\omega_{\max}-\omega]$ (arguments $\omega'$ and $\omega+\omega'$). The interval is split at the points where an argument equals a
+  near-singular point $E_j$: $w'=E_j$ and $\omega'=\omega-E_j$ in the first set; $\omega'=E_j$ and $\omega'=E_j-\omega$
+  (only for $\omega<E_j$) in the second. The end points $\omega'=0$ and $\omega'=\omega/2$ are also treated as special points
+  because at $\omega'=\omega/2$ the denominator $\varepsilon(\omega-\omega')-\varepsilon^*(\omega')$ is smallest.
+  In addition, uniform panels of width $0.1\,\mathrm{meV}$ ($\omega<40\,\mathrm{meV}$) and $1\,\mathrm{meV}$ (above)
+  resolve the structure of $\Delta$ and $Z$ due to the phonon spectrum.
+  \item \emph{Quadrature.} On each sub-interval a composite Gauss-Legendre rule with 12 nodes per panel is used. Next to every special
+  point the sub-interval is further divided geometrically: panel edges are placed at distances $d_{\min}2^k$ from the point
+  ($k=0,1,\dots$, with $d_{\min}=h/4$) until the middle of the sub-interval, so that the panel size follows the
+  distance from the peak. This resolves peaks of width down to $\sim d_{\min}$ with a few thousand nodes.
+  \item \emph{Error estimate.} Optionally, the integral is recomputed with doubled order, $d_{\min}/4$ and half the base-panel width,
+  and the relative difference is returned.
+\end{enumerate}
+The integrals over $[0,\omega_{\max}-\omega]$ are truncated at $\omega_{\max}$. Only the term with $\tanh$ is not
+suppressed by a Fermi factor; at high energy its integrand behaves as
+$-\operatorname{Re}[\Delta_\infty^2/Z_\infty]/\omega'^3$ (if $\Delta$ and $Z$ tend to constants), so that
+the neglected part of the integral scales as $1/(\omega_{\max}-\omega)^2$. For the present data
+($\omega_{\max}\simeq120$~meV) it is of the order of $10^{-4}$ of the total integral, it is real and therefore
+affects only $\sigma_2$.
+Finally, $\sigma$ is converted to $(\Omega\cdot\text{cm})^{-1}$ as above. The function also returns a structure
+with the method used, the near-singular points $E_j$, the $width_j$, the flags $w_j<\eta \cdot h$ and the optional error estimate.
+
+A transformation with vanishing derivative at the end points, which removes a pure inverse-square-root singularity, was also tested.
+It is less efficient here, because $\operatorname{Im}\Delta\neq0$ rounds the singularity and the integrand is analytic on the real axis,
+with a near-singularity at distance $\sim|\operatorname{Im}\Delta|$ in the complex plane.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%          CHAPTER RESULTS     %%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -656,12 +751,36 @@ From the results is clear that the two band model describes the conductivity of 
 %%%%%%%%%%%%%%%%  ELIASHBERG  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Complex Conductivity from Eliashberg theory}
-I have computed the complex conductivity of Nb at $T=4.5~$K and $T_c = 8.31~$K, for $30$ points between $5-30~\text{cm}^-1$.
+I have computed the complex conductivity of Nb at $T=4.5~$K and $T_c = 8.31~$K, for $30$ points between $5-30~\text{cm}^{-1}$.
 I used $\omega_{pl} = 9200~$meV from the paper, and $\gamma_{imp} \simeq 23.34~\text{meV} \simeq 188.2~\text{cm}^{-1}$ obtained by 
 $\rho_0 = 4.1\cdot10^{-6}~\Omega\cdot\text{cm}$.
 
+The renormalization function and the gap function used for the calculations are showed in Fig.~\ref{fig:ZD_Eliashberg_Nb_film}, they were obtained by numerical solution of the Eliashberg equations.
+\begin{figure}[!h]
+    \centering
+    % Sotto-figura di SINISTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Elbg_Nb_Z_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Z_El_Nb_film}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Elbg_Nb_D_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:D__El_Nb_film}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Left panel is the renormalization function $Z(\omega)$ and right panel is the gap function $\Delta(\omega)$, both for Nb at $T=4.5~$K.}
+\label{fig:ZD_Eliashberg_Nb_film}
+\end{figure}
+
 Looking at Fig.~\ref{fig:Conductivity_Eliashberg_Nb_film} we note that my implementation gives quite similar results to the
-paper's curves with some discrepancies. In particular for $\sigma_1$ the minimum falls to a frequency $\sim 1~\text{cm}^{-1}$ higher than the author's result and remains under the black curve from that frequency, 
+paper's curves with some discrepancies. In particular for $\sigma_1$ the minimum falls to a frequency $\sim 1~\text{cm}^{-1}$ higher than the author's result and remains understimated from that frequency, 
 $\sigma_2$ is higher at low energies and lower at higher frequencies. This might be due to my the parameters choice. 
 \begin{figure}[!h]
     \centering
@@ -684,6 +803,111 @@ $\sigma_2$ is higher at low energies and lower at higher frequencies. This might
     % Didascalia e Label GENERALI di tutta la figura
     \caption{Real (upper-panel) and imaginary (lower-panel) conductivity of Nb. Red triangles are experimental data, blue-dotted curves are calculations from my code and black-dotted curves are calculations from the paper.}
 \label{fig:Conductivity_Eliashberg_Nb_film}
+\end{figure}
+
+\section{Comparison BCS between Eliashberg}
+
+I have compared the BCS model with my code for the Eliashberg model, the Eliashberg curve obtained by Maksimov and experimental data of Nb from Pronin's paper (1997).
+The scattering rate used is the same for both models, $\gamma_{imp} = 23.34~$meV, and the temperature is $T=4.5~$K.
+
+The constant BCS gap $\Delta$ is fitted to my implementation of the Nam's formula, the paper's curve and data in Figures~\ref{fig:BCS_fit_elg}, ~\ref{fig:BCS_fit_elgPaper} and ~\ref{fig:BCS_fit_Data} respectively.
+Furthermore in Fig.~\ref{fig:BCS_vs_Elg} is reported the BCS curve where $\Delta(T=4.5~\text{K})=  1.3532~$meV, which is the value obtained 
+from the BCS approximation and with $2\Delta_0/k_BT_c = 4.1$ (Pronin's result).
+\begin{table}[!h]
+\centering
+\caption{BCS gap values for the differnt fits o Nb at $T=4.5~$K. Last row is just the BCS gap from the approximation in Eq.~\ref{eq:BCS_gap_approx}, with $\alpha=4.1$ from the Pronin's paper.}
+\begin{tabular}{lll}
+\hline
+Model Fitted      & $\Delta$  (meV) & $\gamma$ (meV) \\ \hline
+Eliashberg        & 1.349           & 23.34          \\
+Paper Eliashberg  & 1.276           & -              \\
+Experimental Data & 1.118           & -              \\
+BCS approximation & 1.353           & -              \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_fit_elg}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__fit_elg}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with my code.}
+\label{fig:BCS_fit_elg}
+\end{figure}
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_fit_elgPaper}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+    \label{fig:Img__fit_elgPaper}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model on the paper curve.}
+\label{fig:BCS_fit_elgPaper}
+\end{figure}
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_fit_Data}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__fit_Data}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with experimental data.}
+\label{fig:BCS_fit_Data}
+\end{figure}
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_BCS_vs_Elg}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__BCS_vs_Elg}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Comparison between BCS model and Eliashberg theory.}
+\label{fig:BCS_vs_Elg}
 \end{figure}
 
 \end{document}

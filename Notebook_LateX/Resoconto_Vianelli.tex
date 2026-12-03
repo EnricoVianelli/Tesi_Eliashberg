@@ -56,127 +56,94 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter*{Results with BCS theory}
-To improve the accurancy of the calculations i have implemented a finite scattering version of the equations for the complex conductivity, the Zimmermann generalization. 
-In Fig.\ref{fig:figura_completa_Nb_fit_tau} we see a comparison between the two BCS models, Mattis-Bardeen and Zimmermann with $\gamma=150~\text{cm}^{-1}$, and the experimental data.
+\chapter*{Eliashberg vs BCS}
+I have compared the BCS model with my code for the Eliashberg model, the Eliashberg curve obtained by Maksimov and experimental data of Nb from Pronin's paper (1997).
+The scattering rate used is the same for both models, $\gamma_{imp} = 23.34~$meV, and the temperature is $T=4.5~$K.
 
-\begin{figure}[!h]
-    \centering
-    % Sotto-figura di SINISTRA
-    \begin{subfigure}[b]{0.6\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_Nb_real_cond_finite_tau_diffT_conv_units_fitexp.pdf}
-        %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:sinistra_Nb_fit_tau}
-    \end{subfigure}
-  
-    % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.6\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_Nb_imm_cond_finite_tau_diffT_conv_units_fitexp.pdf}
-        %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:destra_Nb_fit_tau}
-    \end{subfigure}
-    
-    % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity for Nb compared with experimental data, and with the theory at finite scattering rate $\gamma=150~\text{cm}^{-1}$.}
-\label{fig:figura_completa_Nb_fit_tau}
-\end{figure}
-
-\section*{Two Band Model}
-In this section i have fitted the complex conductivity calculated with BCS theory on experimental data for $\text{MgB}_2$ with $T_c=32$~K.
-The $\text{MgB}_2$ is better descibed by a two band model 
-\begin{equation}
-    \sigma = \sigma_{b1}\cdot p + \sigma_{b2}\cdot (1 - p), 
-\end{equation}
-where $\sigma_{bi}$ is the complex conductivity of the i-band of the material and $p$ is a weight for the bands.
-The model has five free-parameters:
-\begin{itemize}
-    \item $\Delta(T)_1$ and $\Delta(T)_2$, the gaps of the two bands T-dependents;
-    \item $\gamma_1$ and $\gamma_2$, scattering rates in general T-depemdents;
-    \item $p$, which is indipendent from the temperature.
-\end{itemize}
-I have performed a fit with the least square method to find the best parameters for the model to describe the data. The gap dependence 
-from $T$ was not assumed to be the BCS one, but all the parameters have been fitted separately for different temperatures.
-The optimization with least square method is performed using the \texttt{"lsqnonlin"} function in MATLAB, with $s = 20$ random inizializations
-to avoid local minimum solutions. The range of values for the parameters of the model are listed in Tab.~\ref{tab:MgB2_fit_range_parameters}. 
-The parameters obtained are those corresponding to the minimum value of $\chi^2$, and are presented in Tab.~\ref{tab:MgB2_fit_results_parameters}.
-
-\begin{table}[!h]
-\centering
-\caption{Lower and upper bounds for the values of the model's parameters.}
-\begin{tabular}{@{}llllll@{}}
-\toprule
-    & $p$ & $\Delta_1$(meV) all $T$ & $\Delta_2$(meV) all $T$ & $\gamma_1(\text{cm}^{-1})$ all $T$ & $\gamma_2(\text{cm}^{-1})$ all $T$ \\ \midrule
-min & 0 & 0.05                      & 0.05                      & 30                                   & 30                                    \\
-max & 1 & 10.0                      & 6.0                       & 600                                    & 600                                    \\ \bottomrule
-\end{tabular}
-\label{tab:MgB2_fit_range_parameters}
-\end{table}
-
-\begin{table}[!h]
-\centering
-\caption{Results of the optimization with $\chi^2/dgf=3.942$.}
-\begin{tabular}{@{}llllll@{}}
-\toprule
-$T$(K) & $p$     & $\Delta_1$(meV) & $\Delta_2$(meV) & $\gamma_1(\text{cm}^{-1})$ & $\gamma_2(\text{cm}^{-1})$ \\ \midrule
-3        & 0.308 & 5.054             & 1.192             & 307.9                         & 30.0                          \\
-15       & - & 3.477             & 1.515             & 243.0                          & 78.1                          \\ 
-20       & - & 2.470             & 1.805             & 219.4                          & 133.5                          \\
-27       & - & 2.078             & 1.243             & 89.9                          & 95.5                          \\ \bottomrule
-\end{tabular}
-\label{tab:MgB2_fit_results_parameters}
-\end{table}
-
-In Fig.~\ref{fig:Conductivity_fit_MgB2}  is plotted the complex conductivity calculated in BCS using the values in Tab.~\ref{tab:MgB2_fit_results_parameters} against the experimental data. 
-Here the weak-coupling theory works better, with the exception of the real part of $\sigma$ at $T=3~$K. 
-This may be a limit of the model, because at $T<<T_c$ and for energies lower then $2\Delta$ the real condutctivity is pratically zero in the Mattis-Bardeen formula. 
-Because in this region there are very few thermally exited quasi-particles and the energies are too low to break Cooper's pairs.
-I have also plotted in Fig.~\ref{fig:Conductivity_vs_T_fit_MgB2} the real and imaginary parts of $\sigma$ as a function of the temperature.
-\begin{figure}[!h]
-    \centering
-    % Sotto-figura di SINISTRA
+The constant BCS gap $\Delta$ is fitted to my implementation of the Nam's formula, the paper's curve and data in Figures~\ref{fig:BCS_fit_elg}, ~\ref{fig:BCS_fit_elgPaper} and ~\ref{fig:BCS_fit_Data} respectively.
+Furthermore in Fig.~\ref{fig:BCS_vs_Elg} is reported the BCS curve where $\Delta(T=4.5~\text{K})=  1.3532~$meV, which is the value obtained 
+from the BCS approximation and with $2\Delta_0/k_BT_c = 4.1$ (Pronin's result).
+\begin{figure}
     \begin{subfigure}[b]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_2Bands_MgB2_real_cond_fit_freeD.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_real_cond_4.5K.pdf}
         %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_fit_MgB2}
+        \label{fig:Re_fit_elg}
     \end{subfigure}
     \hfill
     % Sotto-figura di DESTRA
     \begin{subfigure}[b]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_2Bands_MgB2_imm_cond_fit_freeD.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_img_cond_4.5K.pdf}
         %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img_fit_MgB2}
+        \label{fig:Img__fit_elg}
     \end{subfigure}
     
     % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of $\text{MgB}_2$ compared with experimental data.}
-\label{fig:Conductivity_fit_MgB2}
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with my code.}
+\label{fig:BCS_fit_elg}
 \end{figure}
-\begin{figure}[!h]
-    \centering
-    % Sotto-figura di SINISTRA
+
+\begin{figure}
     \begin{subfigure}[b]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_2Bands_MgB2_real_cond_vs_T_fit.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_real_cond_4.5K.pdf}
         %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_fit_vs_T_MgB2}
+        \label{fig:Re_fit_elgPaper}
     \end{subfigure}
     \hfill
     % Sotto-figura di DESTRA
     \begin{subfigure}[b]{0.49\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/BCS_2Bands_MgB2_imm_cond_vs_T_fit.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_img_cond_4.5K.pdf}
         %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img_fit_vs_T_MgB2}
+        \label{fig:Img__fit_elgPaper}
     \end{subfigure}
     
     % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of $\text{MgB}_2$ as a function of $T$ compared with experimental data, errorbars are $\pm0.15$ from the plot in figure $2$ of the paper.}
-\label{fig:Conductivity_vs_T_fit_MgB2}
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model on the paper curve.}
+\label{fig:BCS_fit_elgPaper}
 \end{figure}
 
-From the results is clear that the two band model describes the conductivity of magnesium diboride better than a single band model.
+\begin{figure}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_fit_Data}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__fit_Data}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with experimental data.}
+\label{fig:BCS_fit_Data}
+\end{figure}
+
+\begin{figure}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_real_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_BCS_vs_Elg}
+    \end{subfigure}
+    \hfill
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_img_cond_4.5K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img__BCS_vs_Elg}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Comparison between BCS model and Eliashberg theory.}
+\label{fig:BCS_vs_Elg}
+\end{figure}
 \end{document}

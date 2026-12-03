@@ -7,7 +7,11 @@
 \contentsline {chapter}{\numberline {2}Eliashberg theory}{5}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Nam formula for complex conductivity}{5}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Numerical integration of Nam's formula}{6}{subsection.2.1.1}%
-\contentsline {chapter}{\numberline {3}Results}{9}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Complex Conductivity from BCS theory}{9}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Two Band Model}{13}{subsection.3.1.1}%
-\contentsline {section}{\numberline {3.2}Complex Conductivity from Eliashberg theory}{14}{section.3.2}%
+\contentsline {paragraph}{1. Detection of near-singular points.}{8}{section*.5}%
+\contentsline {paragraph}{2. Choice of the method.}{8}{section*.6}%
+\contentsline {paragraph}{3. Interpolation scheme.}{8}{section*.7}%
+\contentsline {chapter}{\numberline {3}Results}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Complex Conductivity from BCS theory}{11}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Two Band Model}{15}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}Complex Conductivity from Eliashberg theory}{16}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Comparison BCS between Eliashberg}{17}{section.3.3}%
