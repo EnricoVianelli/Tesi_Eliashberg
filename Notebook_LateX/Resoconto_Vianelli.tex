@@ -57,24 +57,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter*{Eliashberg vs BCS}
-I have compared the BCS model with my code for the Eliashberg model, the Eliashberg curve obtained by Maksimov and experimental data of Nb from Pronin's paper (1997).
-The scattering rate used is the same for both models, $\gamma_{imp} = 23.34~$meV, and the temperature is $T=4.5~$K.
+I have compared the BCS model with my code for the Eliashberg model.
+The scattering rate used is the same for both models, $\gamma_{imp} = 23.34~$meV.
+The constant BCS gap $\Delta$ is fitted to my implementation of the Nam's formula.
 
-The constant BCS gap $\Delta$ is fitted to my implementation of the Nam's formula, the paper's curve and data in Figures~\ref{fig:BCS_fit_elg}, ~\ref{fig:BCS_fit_elgPaper} and ~\ref{fig:BCS_fit_Data} respectively.
-Furthermore in Fig.~\ref{fig:BCS_vs_Elg} is reported the BCS curve where $\Delta(T=4.5~\text{K})=  1.3532~$meV, which is the value obtained 
-from the BCS approximation and with $2\Delta_0/k_BT_c = 4.1$ (Pronin's result).
-\begin{figure}
-    \begin{subfigure}[b]{0.49\textwidth}
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.9\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_real_cond_4.5K.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit_Eliashberg_Nb_real_cond_diffT.pdf}
         %\caption{Didascalia dell'immagine a sinistra.}
         \label{fig:Re_fit_elg}
     \end{subfigure}
-    \hfill
+
     % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.49\textwidth}
+    \begin{subfigure}[b]{0.9\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Elbg_Nb_img_cond_4.5K.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit_Eliashberg_Nb_img_cond_diffT.pdf}
         %\caption{Didascalia dell'immagine a destra.}
         \label{fig:Img__fit_elg}
     \end{subfigure}
@@ -83,67 +81,34 @@ from the BCS approximation and with $2\Delta_0/k_BT_c = 4.1$ (Pronin's result).
     \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with my code.}
 \label{fig:BCS_fit_elg}
 \end{figure}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../Immages/gaps.pdf}
+    \caption{Comparison between BCS fitted gap and the values of $\text{Re}[\Delta(w=0)]$ form Eliashberg's equations solution.}
+\label{fig:Gap_comparison}
+\end{figure}
 
-\begin{figure}
-    \begin{subfigure}[b]{0.49\textwidth}
+In Fig.~\ref{fig:BCS_elg_BCS} i have compared the real and imaginary parts of $\sigma$ from my code, with the BCS (using the usual approximation for $\Delta(T)$) and the paper curve for diffrent $T$. For the BCS curve i have used $T_c = 8.31$ and $\alpha = 4.1$.
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.9\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_real_cond_4.5K.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_real_cond_allT.pdf}
         %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_fit_elgPaper}
+        \label{fig:Re_elg_BCS}
     \end{subfigure}
-    \hfill
+
     % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.49\textwidth}
+    \begin{subfigure}[b]{0.9\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-ElgPaper_Nb_img_cond_4.5K.pdf}
+        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_img_cond_allT.pdf}
         %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img__fit_elgPaper}
+        \label{fig:Img_elg_BCS}
     \end{subfigure}
     
     % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model on the paper curve.}
-\label{fig:BCS_fit_elgPaper}
+    \caption{Real (sx) and imaginary (dx) conductivity of Nb. of BCS model with my code.}
+\label{fig:BCS_elg_BCS}
 \end{figure}
 
-\begin{figure}
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_real_cond_4.5K.pdf}
-        %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_fit_Data}
-    \end{subfigure}
-    \hfill
-    % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit-Data_Nb_img_cond_4.5K.pdf}
-        %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img__fit_Data}
-    \end{subfigure}
-    
-    % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with experimental data.}
-\label{fig:BCS_fit_Data}
-\end{figure}
-
-\begin{figure}
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_real_cond_4.5K.pdf}
-        %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_BCS_vs_Elg}
-    \end{subfigure}
-    \hfill
-    % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_img_cond_4.5K.pdf}
-        %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img__BCS_vs_Elg}
-    \end{subfigure}
-    
-    % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Comparison between BCS model and Eliashberg theory.}
-\label{fig:BCS_vs_Elg}
-\end{figure}
 \end{document}

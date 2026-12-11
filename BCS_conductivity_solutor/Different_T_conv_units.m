@@ -1,4 +1,3 @@
-
 % Parameters
 Tc     = 8.3;                           % K
 kB     = 0.08617;                       % meV/K

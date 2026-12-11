@@ -1,10 +1,10 @@
-d = readmatrix('NbT05b.dat', 'NumHeaderLines', 1);   % w Z1 Z2 D1 D2
-T = 4.5;
+d = readmatrix('Nb/NbT8.2.dat', 'NumHeaderLines', 1);   % w Z1 Z2 D1 D2
+T = 8.2;
 w  = d(:,1);
-Z1 = d(:,2);
-Z2 = d(:,3);
-D1 = d(:,4);
-D2 = d(:,5);
+D1 = d(:,2);
+D2 = d(:,3);
+Z1 = d(:,4);
+Z2 = d(:,5);
 
 D = D1 + 1i*D2;
 x = w.^2 - D.^2;          % argomento di s(w) = sqrt(w^2 - D^2)
@@ -32,7 +32,7 @@ xlim([0 xmax]);
 title('Nb T=4.5 K - Z(\omega)')
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
 grid on
-exportgraphics(gcf, file_name_Z, 'ContentType', 'vector')
+%exportgraphics(gcf, file_name_Z, 'ContentType', 'vector')
 
 % plot -------------- Delta -----------------------------------------------
 file_name_D = ['Elbg_Nb_D_', num2str(T), 'K.pdf'];
@@ -47,4 +47,4 @@ xlim([0 xmax]);
 title('Nb T=4.5 K - \Delta(\omega)')
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
 grid on
-exportgraphics(gcf, file_name_D, 'ContentType', 'vector')
+%exportgraphics(gcf, file_name_D, 'ContentType', 'vector')

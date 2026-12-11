@@ -19,6 +19,13 @@
 \usepackage{array}
 \usepackage{colortbl}
 \usepackage{xcolor} % Per definire colori personalizzati
+\usepackage{titlesec}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\Huge\bfseries} % Stile del font (dimensione e grassetto)
+  {\thechapter.}              % Numero del capitolo seguito dal punto
+  {0.5em}                     % Spazio tra "1." e il titolo
+  {}                          % Codice eventuale prima del titolo
 
 \lstset{
     basicstyle=\ttfamily\small,  % Tipo di carattere (monospace)
@@ -79,7 +86,7 @@
     % Informazioni sull'autore e matricola in basso a destra
     \begin{flushright}
       {\Large Thesis author: \\ Enrico Vianelli\par}
-      {\Large Matr. \par} 
+      {\Large Matr. 79643A \par} 
     \end{flushright}
     \vfill
     {\Large Accademic year 2025/2026\par}

@@ -1,9 +1,9 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
-[1] Config.pm:310> INFO - Logfile is 'Bozza_Tesi.blg'
-[162] biber:340> INFO - === Mon Nov 30, 2026, 10:41:47
-[197] Biber.pm:419> INFO - Reading 'Bozza_Tesi.bcf'
-[331] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
-[358] bbl.pm:660> INFO - Writing 'Bozza_Tesi.bbl' with encoding 'UTF-8'
-[358] bbl.pm:763> INFO - Output to Bozza_Tesi.bbl
-[359] Biber.pm:131> WARN - The file 'Bozza_Tesi.bcf' does not contain any citations!
-[359] Biber.pm:133> INFO - WARNINGS: 1
+[0] Config.pm:310> INFO - Logfile is 'Bozza_Tesi.blg'
+[54] biber:340> INFO - === Thu Dec  3, 2026, 14:38:01
+[67] Biber.pm:419> INFO - Reading 'Bozza_Tesi.bcf'
+[114] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
+[123] bbl.pm:660> INFO - Writing 'Bozza_Tesi.bbl' with encoding 'UTF-8'
+[123] bbl.pm:763> INFO - Output to Bozza_Tesi.bbl
+[123] Biber.pm:131> WARN - The file 'Bozza_Tesi.bcf' does not contain any citations!
+[123] Biber.pm:133> INFO - WARNINGS: 1

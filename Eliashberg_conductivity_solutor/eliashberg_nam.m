@@ -11,7 +11,7 @@ if nargin < 8, toCGS = true; end
 w = w_grid(:); D = D(:); Z = Z(:);
 N = numel(w);
 h = w(end)/(N-1); % grid step
-
+%h = w(2) - w(1);
 % --- sqrt branch Re(s) >= 0 and n, a, epsilon on the grid ---
 s = sqrt(w.^2 - D.^2);
 %idx = real(s) < 0;
@@ -62,7 +62,7 @@ end
 %disp(max(abs(w_out - w_grid(m_all+1))))   % <= ~1e-5 
 
 if toCGS   % meV/hbar(meV*s) -> 1s^-1 -> (Ohm cm)^-1/(8.98755e11)
-    sigma = sigma/(6.582119569e-13*8.98755e11);%1.519267e12/8.98755e11;    
+    sigma = sigma/(6.582119569e-13*8.98755e11); %1.519267e12/8.98755e11;    
 end
 if nargout < 3
     s1 = sigma;

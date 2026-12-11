@@ -2,27 +2,27 @@
 % The BCS gap is NOT taken from alpha = 2*D0/kB*Tc: Delta is a free parameter fitted
 
 % ---- parameters ----------------------------------------------------------
-T = 4.5;         % in K
+T = 8;         % in K
 kB = 0.08617;    % kB in meV/K
 kT = kB*T;
 f_pl = 9200;     % plasma freq in meV from Maksimov paper
 Tc = 8.31;       % in K
 gamma = 46.68/2; % [meV] (gamma_imp in the paper is defined as g_imp/2)
-sigma_n = 2.4;   % [1e5 Ohm^-1 cm^-1]; exact: f_pl^2/(4*pi*2*gamma)/(6.582119569e-13*8.98755e11)/1e5
+sigma_n = 10/4.1;   % [1e5 Ohm^-1 cm^-1]; exact: f_pl^2/(4*pi*2*gamma)/(6.582119569e-13*8.98755e11)/1e5
 cm2meV = 1/8.065556846;
 
 % ---- fit settings --------------------------------------------------------
-fit_target = 'paper';      % 'paper' | 'hybrid' | 'data'
+fit_target = 'hybrid';      % 'paper' | 'hybrid' | 'data'
 wt1 = 1;  wt2 = 1;         % weights of sigma_1 and sigma_2 in the cost (0 -> ignore that part)
-Dlim = [0.5 3.0];          % search interval for Delta [meV]
+Dlim = [0.01 3.0];          % search interval for Delta [meV]
 
 % ---- Eliashberg solution: w grid, Z(w), D(w) -----------------------------
-d = readmatrix('NbT05b.dat', 'NumHeaderLines', 1);   % w Z1 Z2 D1 D2
+d = readmatrix('swave/NbT8.dat', 'NumHeaderLines', 0);   % w Z1 Z2 D1 D2
 w = d(:,1);
-Z = d(:,2) + 1i*d(:,3);
-D = d(:,4) + 1i*d(:,5);
+Z = d(:,4) + 1i*d(:,5);
+D = d(:,2) + 1i*d(:,3);
 w_req = linspace(5.74551, 30, 30) * cm2meV;          % [meV]
-[wo_El, s1_El, s2_El, info] = eliashberg_nam_hybrid(w, D, Z, kT, gamma, f_pl, w_req);
+[wo_El, s1_El, s2_El] = eliashberg_nam(w, D, Z, kT, gamma, f_pl, w_req);
 
 % ---- external curves -----------------------------------------------------
 raw = readtable('nb_digitized_exp_data.csv');
@@ -89,7 +89,7 @@ title(sprintf('Real part Conductivity of Nb ($T_c=%.2f~$K)', Tc), 'Interpreter',
 xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_1(10^5\Omega^{-1}cm^{-1})')
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-exportgraphics(gcf, file_name_real, 'ContentType', 'vector')
+%exportgraphics(gcf, file_name_real, 'ContentType', 'vector')
 
 % ---- Plotting imaginary part ---------------------------------------------
 file_name_img = ['Comparison_BCSfit-ElgPaper_Nb_img_cond_', num2str(T), 'K.pdf'];
@@ -112,7 +112,7 @@ xlabel('Frequency (cm^{-1})');
 ylabel('\sigma_2(10^5\Omega^{-1}cm^{-1})')
 set(gca, 'FontSize', 18)
 legend('Interpreter', 'latex', 'FontSize', 18, 'Location', 'best')
-exportgraphics(gcf, file_name_img, 'ContentType', 'vector')
+%exportgraphics(gcf, file_name_img, 'ContentType', 'vector')
 
 % =========================================================================
 function c = fit_cost(Dl, hw1, t1, hw2, t2, kT, gam, sn, wt1, wt2)
