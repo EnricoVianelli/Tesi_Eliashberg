@@ -57,45 +57,31 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \chapter*{Eliashberg vs BCS}
-I have compared the BCS model with my code for the Eliashberg model.
-The scattering rate used is the same for both models, $\gamma_{imp} = 23.34~$meV.
-The constant BCS gap $\Delta$ is fitted to my implementation of the Nam's formula.
+In Fig.~\ref{fig:BCS_elg_diffT} i have compared the $\sigma(\omega)$  obtained with BCS and Eliashberg at different temperatures.
+The $\Delta(T)$ values used to compute the BCS curve are listed in Tab.~\ref{tab:Delta_T_Comparison_BCS_Elg}, and $\gamma_{imp}= 23.34$~meV as before.
 
-\begin{figure}[!h]
-    \begin{subfigure}[b]{0.9\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit_Eliashberg_Nb_real_cond_diffT.pdf}
-        %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_fit_elg}
-    \end{subfigure}
-
-    % Sotto-figura di DESTRA
-    \begin{subfigure}[b]{0.9\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{../Immages/Comparison_BCSfit_Eliashberg_Nb_img_cond_diffT.pdf}
-        %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img__fit_elg}
-    \end{subfigure}
-    
-    % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of Nb. Fit of BCS model with my code.}
-\label{fig:BCS_fit_elg}
-\end{figure}
-\begin{figure}[!h]
-    \centering
-    \includegraphics[width=0.6\textwidth]{../Immages/gaps.pdf}
-    \caption{Comparison between BCS fitted gap and the values of $\text{Re}[\Delta(w=0)]$ form Eliashberg's equations solution.}
-\label{fig:Gap_comparison}
-\end{figure}
-
-In Fig.~\ref{fig:BCS_elg_BCS} i have compared the real and imaginary parts of $\sigma$ from my code, with the BCS (using the usual approximation for $\Delta(T)$) and the paper curve for diffrent $T$. For the BCS curve i have used $T_c = 8.31$ and $\alpha = 4.1$.
+\begin{table}[!h]
+\centering
+\caption{$\Delta(T)$ values used to compute the BCS curve at various temperatures.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$T$ (K) & $\Delta$  (meV) \\ \midrule
+2       & 1.490           \\
+4.5     & 1.435           \\
+6       & 1.290           \\
+7.5     & 0.965           \\
+8       & 0.755           \\
+8.2     & 0.230           \\ \bottomrule
+\end{tabular}
+\label{tab:Delta_T_Comparison_BCS_Elg}
+\end{table}
 
 \begin{figure}[!h]
     \begin{subfigure}[b]{0.9\textwidth}
         \centering
         \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_real_cond_allT.pdf}
         %\caption{Didascalia dell'immagine a sinistra.}
-        \label{fig:Re_elg_BCS}
+        \label{fig:Re_elg_diffT}
     \end{subfigure}
 
     % Sotto-figura di DESTRA
@@ -103,12 +89,116 @@ In Fig.~\ref{fig:BCS_elg_BCS} i have compared the real and imaginary parts of $\
         \centering
         \includegraphics[width=\textwidth]{../Immages/Comparison_BCS-Elbg_Nb_img_cond_allT.pdf}
         %\caption{Didascalia dell'immagine a destra.}
-        \label{fig:Img_elg_BCS}
+        \label{fig:Img_elg_diffT}
     \end{subfigure}
     
     % Didascalia e Label GENERALI di tutta la figura
-    \caption{Real (sx) and imaginary (dx) conductivity of Nb. of BCS model with my code.}
-\label{fig:BCS_elg_BCS}
+    \caption{Real (upper-panel) and imaginary (lower-panel) conductivity of Nb at different $T$. The dotted line is the BCS predicted conductivity, solid line is the same curve calculated with Eliashberg theory.}
+\label{fig:BCS_elg_diffT}
 \end{figure}
 
+The most noticeable differences are in the immaginary part of $\sigma$ which in BCS is steeper and has higher values at low frequencies. 
+This effect is more evident for lower temperatures as the $\operatorname{Im}[\sigma(\omega)]\rightarrow 0$ for $T\rightarrow T_c$.
+
+\chapter*{BCS formula with a non-constant density of states}
+The Mattis-Bardeen (MB) formula can be extended to a normal density of states (NDOS) that depends on energy, following Seibold \emph{et al.} (Phys.\ Rev.\ B \textbf{96}, 144507). Let $\mathcal{N}(\xi)$ be the NDOS, normalised to a reference value, as a function of the energy $\xi$ measured from the Fermi level. The real part of the conductivity is
+\begin{align}
+\frac{\sigma_{1s}(\omega)}{\sigma_{1n}(\omega)} &= \frac{I(\omega)}{\Gamma(\omega)}, \label{eq:ratio}\\
+\Gamma(\omega) &= \frac{1}{\omega}\int_{-\infty}^{\infty}\! d\xi\, \mathcal{N}(\xi)\mathcal{N}(\xi+\omega)\,[f(\xi)-f(\xi+\omega)], \label{eq:Gamma}\\
+I(\omega) &= \frac{1}{2\omega}\int_{\Delta}^{\infty}\! dE\,\frac{f(E)-f(E+\omega)}{\varepsilon_1\varepsilon_2}\,\mathcal{B}
+-\frac{\Theta(\omega-2\Delta)}{4\omega}\int_{\Delta-\omega}^{-\Delta}\! dE\,\frac{1-2f(E+\omega)}{\varepsilon_1\varepsilon_2}\,\mathcal{B}, \label{eq:A1}\\
+\mathcal{B} &= \big[E(E+\omega)+\varepsilon_1\varepsilon_2+\Delta^2\big]\big[\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2)+\mathcal{N}(-\varepsilon_1)\mathcal{N}(-\varepsilon_2)\big] \nonumber\\
+&\quad+\big[E(E+\omega)-\varepsilon_1\varepsilon_2+\Delta^2\big]\big[\mathcal{N}(\varepsilon_1)\mathcal{N}(-\varepsilon_2)+\mathcal{N}(-\varepsilon_1)\mathcal{N}(\varepsilon_2)\big], \label{eq:B}\\
+\varepsilon_1 &= \sqrt{E^2-\Delta^2}, \qquad \varepsilon_2=\sqrt{(E+\omega)^2-\Delta^2}, \label{eq:eps}
+\end{align}
+where $f(x)=[e^{x/k_B T}+1]^{-1}$. $\Gamma$ and $I$ are, up to a common constant, the normal and superconducting conductivities, and the normalisation of $\mathcal{N}$ cancels in all ratios. Equation~\eqref{eq:A1} is the general expression (Eq.~A1 of Seibold \emph{et al.}), valid also for an asymmetric NDOS, $\mathcal{N}(\xi)\neq\mathcal{N}(-\xi)$. $\mathcal{B}$ is invariant under $\varepsilon_1\to-\varepsilon_1$, so the choice of the sign of the square roots is irrelevant. For a symmetric NDOS $\mathcal{B}=4[E(E+\omega)+\Delta^2]\,\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2)$ and Eq.~\eqref{eq:A1} reduces to
+\begin{equation}
+    \begin{split}
+        I(\omega) =& \frac{2}{\omega}\int_{\Delta}^{\infty}\! dE\,\frac{f(E)-f(E+\omega)}{\varepsilon_1\varepsilon_2}\,[E(E+\omega)+\Delta^2]\,\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2) \\
+        &-\frac{\Theta(\omega-2\Delta)}{\omega}\int_{\Delta-\omega}^{-\Delta}\! dE\,\frac{1-2f(E+\omega)}{\varepsilon_1\varepsilon_2}\,[E(E+\omega)+\Delta^2]\,\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2), \label{eq:I}
+    \end{split}
+\end{equation}
+and for $\mathcal{N}=\mathrm{const}$ one recovers the standard MB result.
+
+The imaginary part is obtained by a Kramers-Kronig (KK) transformation of $\sigma_1$, to which the $\delta(\omega)$ peak of $\sigma_1$ must be added as a $1/\omega$ term in $\sigma_2$, with strength
+\begin{equation}
+    \begin{split}
+    \lim_{\omega\to0}\frac{\omega\,\sigma_{2}(\omega)}{\sigma_{1n}}&=\frac{n_s e^2}{m\,\sigma_{1n}}\\
+    &=\frac{\mathcal{N}^2(0)}{\Gamma(0)}\lim_{\omega\to0}\!\!\int_{\Delta-\omega}^{\Delta}\!\!\!\! dE\,\frac{[1-2f(E+\omega)]\,[E(E+\omega)+\Delta^2]}{\sqrt{\Delta^2-E^2}\,\sqrt{(E+\omega)^2-\Delta^2}}\\
+    &=\frac{\mathcal{N}^2(0)}{\Gamma(0)}\,\pi\Delta,
+    \end{split}
+    \label{eq:ns}
+\end{equation}
+where the last equality holds in the limit of zero temperature.
+
+\section*{NDOS of a confined film}
+The NDOS is taken from the quantum-confinement model of Ummarino and Zaccone. Here $\varepsilon$ is the energy measured from the band bottom and $N_0$ the bulk DOS at the Fermi level.
+For $L>L_c$ ($E_F>\varepsilon^*$):
+\begin{equation}
+N(\varepsilon)=N_0\,C\left[\Theta(\varepsilon^*-\varepsilon)\sqrt{\frac{E_F}{\varepsilon^*}}\frac{\varepsilon}{E_F}+\Theta(\varepsilon-\varepsilon^*)\sqrt{\frac{\varepsilon}{E_F}}\right], \label{eq:N1}
+\end{equation}
+\begin{equation}
+C=\Big(1+\tfrac{1}{3}\tfrac{L_c^3}{L^3}\Big)^{1/3},\quad
+\varepsilon^*=\frac{2\pi^2\hbar^2}{mL^2},\quad
+L_c=\Big(\frac{2\pi}{n_0}\Big)^{1/3},\quad
+E_F=C^2E_{F,\mathrm{bulk}},
+\end{equation}
+and for $L<L_c$ ($E_F<\varepsilon^*$):
+\begin{equation}
+N(\varepsilon)=C'N_0\sqrt{\frac{E_F}{\varepsilon^*}}\,\frac{\varepsilon}{E_F},\qquad
+E_F=C'^2E_{F,\mathrm{bulk}},\quad C'=\frac{2}{6^{1/3}}\sqrt{\frac{L}{L_c}}. \label{eq:N2}
+\end{equation}
+Here $n_0$ is the carrier density, $m$ the electron mass and $E_{F,\mathrm{bulk}}$ the bulk Fermi energy.
+Since the energies in Eqs.~\eqref{eq:ratio}--\eqref{eq:ns} are measured from the Fermi level, we set
+\begin{equation}
+\mathcal{N}(\xi)=\frac{N(E_F+\xi)}{N_0},
+\end{equation}
+i.e.\ Eqs.~\eqref{eq:N1}--\eqref{eq:N2} with the energy origin moved to $E_F$ and no symmetrisation. This NDOS is not symmetric around $E_F$, so $I(\omega)$ is computed from the general expression, Eq.~\eqref{eq:A1}.
+
+\section*{Numerical integration of the formula}
+
+All integrals are computed in MATLAB with the adaptive routine \texttt{integral} (relative and absolute tolerances $10^{-10}$, $10^{-12}$). The integrands of Eq.~\eqref{eq:A1} have inverse square-root singularities at the end points of the intervals, which are removed analytically by a change of variable:
+\begin{itemize}
+\item \emph{First term of $I(\omega)$} (thermally excited quasiparticles, present only for $T>0$): $E=\Delta\cosh u$, so that $dE=\varepsilon_1\,du$ cancels the factor $1/\varepsilon_1$ and only $1/\varepsilon_2$ remains, which is regular. The upper limit is cut at $E=\Delta+40\,k_BT$, where $f(E)-f(E+\omega)$ is negligible.
+\item \emph{Second term} ($\omega>2\Delta$): on $[a,b]=[\Delta-\omega,-\Delta]$ we set $E=\tfrac{a+b}{2}+\tfrac{b-a}{2}\sin t$, so that $dE=\sqrt{(b-E)(E-a)}\,dt$ cancels the two singular factors $\varepsilon_1\propto\sqrt{b-E}$ and $\varepsilon_2\propto\sqrt{E-a}$ at the end points; the remaining factors $\sqrt{\Delta-E}\sqrt{E+\omega+\Delta}$ are smooth.
+\item $\Gamma(\omega)$ is integrated on the finite window $[-\omega-40k_B T, 40k_B T]$ because $f(\xi) - f(\xi+w)\simeq 0$ otherwise, with break points at $\xi=-\omega,0$;
+\item $\Gamma(0)=\int d\xi\,\mathcal{N}^2(\xi)\,(-\partial_\xi f)$.
+\end{itemize}
+The code returns $\sigma_{1s}/\sigma_{1n}=I(\omega)/\Gamma(\omega)$ of Eq.~\eqref{eq:ratio}, $\sigma_2/\sigma_n$, and $\sigma_{1s}/\sigma_n=I(\omega)/\Gamma(0)$, with $\sigma_n=\sigma_{1n}(\omega\to0)$.
+The imaginary part is computed from the superfluid term of Eq.~\eqref{eq:ns} plus a KK integral. 
+The limit integral $U$ of Eq.~\eqref{eq:ns} is evaluated numerically at $\omega=10^{-7}\Delta$. 
+The KK relation holds for $\sigma_{1s}(\omega)$ itself, a causal response function, and not for the ratio of Eq.~\eqref{eq:ratio}; it is therefore applied to $\sigma_{1s}/\sigma_n\propto I(\omega)/\Gamma(0)$.
+Since the normal-state background $\Gamma(\omega')$ varies on the energy scale of $E_F$ and would make the result depend on the upper cut-off, the KK transform is applied to the difference $h(\omega')=[I(\omega')-\Gamma(\omega')]/\Gamma(0)$, which decays as $\omega'^{-2}$:
+\begin{equation}
+\frac{\sigma_2(\omega)}{\sigma_n}=\frac{1}{\omega}\,\frac{\mathcal{N}^2(0)}{\Gamma(0)}\cdot U - \frac{2\omega}{\pi}\,\mathcal{P}\!\int_0^\infty d\omega'\,\frac{h(\omega')}{\omega'^2-\omega^2}.
+\end{equation}
+The function $h$ is evaluated once on a non-uniform grid of about 500 points (geometric spacing for $\omega'\to0$, where $\sigma_1$ has a logarithmic singularity at $T>0$; dense around the threshold $2\Delta$; geometric up to $W=400\,\Delta$) and interpolated with a cubic spline. 
+The principal value is avoided by subtracting $h(\omega)$ in the numerator, which removes the pole, and the tail $\omega'>W$ is added analytically: $[h(W)-h(\omega)]\,\ln\!\frac{W+\omega}{W-\omega}/(2\omega)$. For $\mathcal{N}=\mathrm{const}$ the code reproduces the standard MB formulas to better than $10^{-5}$ in both $\sigma_1$ and $\sigma_2$.
+
+\section*{Results for Aluminium}
+The test script computes $\sigma_1/\sigma_n$ and $\sigma_2/\sigma_n$ of an Al film at $T=1$~K for photon energies between $0.1$ and $10~\mathrm{cm^{-1}}$, using the parameters of Ummarino and Zaccone ($E_{F,\mathrm{bulk}}=11700$~meV, $n_0=0.130\times10^{25}~\mathrm{m^{-3}}$, $L_c=169.1$~\AA).
+The standard MB result with the bulk gap ($T_c=1.20$~K, $2\Delta_0=3.53\,k_BT_c$, $\Delta(T)=\Delta_0\tanh\!\big(1.74\sqrt{T_c/T-1}\big)$) is compared with the generalised formula, Eq.~\eqref{eq:A1}, evaluated with the confined-film NDOS for $L=169$~\AA\ and $L=85$~\AA\ and the same gap, so that only the NDOS differs.
+A further MB curve uses the gap of the film at $L=L_c$, obtained with $T_c=1.76$~K, to show the effect of confinement through the gap.
+Results are showed in Fig~\ref{fig:BCS_NDOS_Al}.
+
+\begin{figure}[!h]
+    \begin{subfigure}[b]{0.9\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/MB_NDOS_Al_real_1K.pdf}
+        %\caption{Didascalia dell'immagine a sinistra.}
+        \label{fig:Re_BCS_NDOS_Al}
+    \end{subfigure}
+
+    % Sotto-figura di DESTRA
+    \begin{subfigure}[b]{0.9\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Immages/MB_NDOS_Al_imaginary_1K.pdf}
+        %\caption{Didascalia dell'immagine a destra.}
+        \label{fig:Img_BCS_NDOS_Al}
+    \end{subfigure}
+    
+    % Didascalia e Label GENERALI di tutta la figura
+    \caption{Real (upper-panel) and imaginary (lower-panel) conductivity of Al at $T=1K$.}
+\label{fig:BCS_NDOS_Al}
+\end{figure}
 \end{document}

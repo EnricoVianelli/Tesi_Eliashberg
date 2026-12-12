@@ -1,11 +1,12 @@
 # Fdb version 4
-["biber Bozza_Tesi"] 1796305080.69638 "Bozza_Tesi.bcf" "Bozza_Tesi.bbl" "Bozza_Tesi" 1796305825.0969 0
-  "Bozza_Tesi.bcf" 1796305824.99427 107353 5126ec284b7cb1b18cd2d41da2972233 "pdflatex"
+["biber Bozza_Tesi"] 0 "Bozza_Tesi.bcf" "Bozza_Tesi.bbl" "Bozza_Tesi" 1797097637.72402 -1
+  "Bozza_Tesi.bcf" 1797097637.39199 107353 5126ec284b7cb1b18cd2d41da2972233 "pdflatex"
+  "bibliography.bib" 1793883180.5699 0 d41d8cd98f00b204e9800998ecf8427e ""
   (generated)
   "Bozza_Tesi.bbl"
   "Bozza_Tesi.blg"
   (rewritten before read)
-["pdflatex"] 1796305823.8936 "/home/vianelli/Desktop/TESI/Notebook_LateX/Bozza_Tesi.tex" "Bozza_Tesi.pdf" "Bozza_Tesi" 1796305825.09715 0
+["pdflatex"] 1797097634.10001 "/home/vianelli/Desktop/TESI/Notebook_LateX/Bozza_Tesi.tex" "Bozza_Tesi.pdf" "Bozza_Tesi" 1797097637.72488 0
   "../Immages/BCS_2Bands_MgB2_imm_cond_fit_freeD.pdf" 1794824117.94171 80124 7c213474a6aa02dd9272955dd6b9176f ""
   "../Immages/BCS_2Bands_MgB2_imm_cond_vs_T_fit.pdf" 1794828575.2678 26640 b02c680dd48c3251f00084118f2d1eed ""
   "../Immages/BCS_2Bands_MgB2_real_cond_fit_freeD.pdf" 1794824114.95969 77758 0f5ac70c22ec86094f302875523b2a2f ""
@@ -25,7 +26,9 @@
   "../Immages/BCS_Pb_imm_cond_diffT_conv_units.pdf" 1793962784.38896 37768 fffb310fb845f4ccce2308f2e012c318 ""
   "../Immages/BCS_Pb_real_cond_diffT_conv_units.pdf" 1793962781.40496 38954 c60c685ec17e4c8965872dec5df0b5d0 ""
   "../Immages/Comparison_BCS-Elbg_Nb_img_cond_4.5K.pdf" 1796203869.41547 31875 4d82da746d3e7b793fae98da88fe48aa ""
+  "../Immages/Comparison_BCS-Elbg_Nb_img_cond_allT.pdf" 1797067334.64836 49453 c345ae4be2a98a83bc43ea9bcff80efd ""
   "../Immages/Comparison_BCS-Elbg_Nb_real_cond_4.5K.pdf" 1796203868.73946 32069 06c5eec90d4d0aae43f685f472026b9e ""
+  "../Immages/Comparison_BCS-Elbg_Nb_real_cond_allT.pdf" 1797067332.47641 49173 512fbabe74d4cda796e8a9c68cbb21a9 ""
   "../Immages/Comparison_BCSfit-Data_Nb_img_cond_4.5K.pdf" 1796202879.59573 32414 9c5b1bc71ebb5e04358050411a3b2f46 ""
   "../Immages/Comparison_BCSfit-Data_Nb_real_cond_4.5K.pdf" 1796202878.77873 32762 97f356fd3c32788540bee4e983b1f3cc ""
   "../Immages/Comparison_BCSfit-Elbg_Nb_img_cond_4.5K.pdf" 1796202739.32161 32734 75af32b38954ab3524eb7f6b9f77bdf5 ""
@@ -36,8 +39,10 @@
   "../Immages/Elbg_Nb_Z_4.5K.pdf" 1796030655.05746 408729 8b81a907f65d9a0bfb339ede8c057afe ""
   "../Immages/Elbg_Nb_imm_cond_4.5K.pdf" 1795517604.97364 31243 fd92d685d3df3b240086d491f382b788 ""
   "../Immages/Elbg_Nb_real_cond_4.5K.pdf" 1795607073.98581 31289 5708842938588c4624f934dfc5e638a8 ""
+  "../Immages/MB_NDOS_Al_imaginary_1K.pdf" 1797094019.35878 162229 fee3160326c4286c8daa75fac56f3d18 ""
+  "../Immages/MB_NDOS_Al_real_1K.pdf" 1797094016.91976 34070 ae38d71814bb5cddd7faa4e23ceaae1e ""
   "/etc/texmf/web2c/texmf.cnf" 1776337657.14639 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/vianelli/Desktop/TESI/Notebook_LateX/Bozza_Tesi.tex" 1796305823.68526 48825 6285553bafe292e1b3a52d545d94d393 ""
+  "/home/vianelli/Desktop/TESI/Notebook_LateX/Bozza_Tesi.tex" 1797097630.06794 60435 6aa94d85ab141007af9e1ac72204ac10 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm" 1136768653 3584 402da0b29eafbad07963b1224b222f18 ""
@@ -68,6 +73,7 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb" 1248133631 37912 77d683123f92148345f3fc36a38d9ab1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1248133631 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
@@ -185,12 +191,12 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1776337674.29738 5472523 3385632d03104648b518c8e4afd7264e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1776337765 8214707 bf4a38c5e92493e5822f21a1f35325fc ""
-  "Bozza_Tesi.aux" 1796305824.99127 18378 a18a3e683148e04afdc8041ceb14a194 "pdflatex"
-  "Bozza_Tesi.bbl" 1796305081.47285 466 ee04f40f768daeed26442158e95aba61 "biber Bozza_Tesi"
-  "Bozza_Tesi.out" 1796305824.99327 2793 64a91b837af41f0db3f92bb7a7d7a4e8 "pdflatex"
-  "Bozza_Tesi.run.xml" 1796305824.9954 2349 3d0972234ff0b953fb70094bb05e48f1 "pdflatex"
-  "Bozza_Tesi.tex" 1796305823.68526 48825 6285553bafe292e1b3a52d545d94d393 ""
-  "Bozza_Tesi.toc" 1796305824.9954 1468 4433723844cdc28d3b14df110da2b098 "pdflatex"
+  "Bozza_Tesi.aux" 1797097637.38199 22147 1450f05b80c1bf961247cb7e08699b2d "pdflatex"
+  "Bozza_Tesi.bbl" 1797065860.52628 466 ee04f40f768daeed26442158e95aba61 "biber Bozza_Tesi"
+  "Bozza_Tesi.out" 1797097637.38899 4000 1a76c6884301c513c55598d529edc3df "pdflatex"
+  "Bozza_Tesi.run.xml" 1797097637.39499 2349 3d0972234ff0b953fb70094bb05e48f1 "pdflatex"
+  "Bozza_Tesi.tex" 1797097630.06794 60435 6aa94d85ab141007af9e1ac72204ac10 ""
+  "Bozza_Tesi.toc" 1797097637.39499 1972 a804bc71ea896210d7d1639eb42024d7 "pdflatex"
   "tesiSCIENZE_TECNOLOGIE.jpg" 1793882944.06538 151126 6aaf40e13c5552fffc380ab31d9b98c8 ""
   (generated)
   "Bozza_Tesi.aux"
