@@ -49,7 +49,7 @@ function [s1, s2, r1, info] = mattis_bardeen_ndos(hw, Delta, kT, L, mat, opts)
 if nargin < 5 || isempty(mat),  mat  = struct(); end
 if nargin < 6 || isempty(opts), opts = struct(); end
 mat  = set_defaults(mat,  struct('n0', 0.0861, 'EF_bulk', 7080, 'hbar2m', 7619.9642));
-opts = set_defaults(opts, struct('mirror','avg', 'kk',true, 'ns','eq18', 'Wfac',400, 'RelTol',1e-10, 'AbsTol',1e-12));
+opts = set_defaults(opts, struct('mirror','none', 'kk',true, 'ns','eq18', 'Wfac',400, 'RelTol',1e-10, 'AbsTol',1e-12));
 
 % ---- normal DOS N(xi), xi from the Fermi level -------------------------------------
 [Nf, asym, dinfo] = build_dos(L, mat, opts.mirror);
