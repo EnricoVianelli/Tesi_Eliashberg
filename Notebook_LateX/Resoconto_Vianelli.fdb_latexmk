@@ -1,18 +1,18 @@
 # Fdb version 4
-["biber Resoconto_Vianelli"] 0 "Resoconto_Vianelli.bcf" "Resoconto_Vianelli.bbl" "Resoconto_Vianelli" 1797095980.60996 -1
-  "Resoconto_Vianelli.bcf" 1797095980.35158 107353 5126ec284b7cb1b18cd2d41da2972233 "pdflatex"
+["biber Resoconto_Vianelli"] 0 "Resoconto_Vianelli.bcf" "Resoconto_Vianelli.bbl" "Resoconto_Vianelli" 1797437120.61427 -1
+  "Resoconto_Vianelli.bcf" 1797437120.45812 107353 5126ec284b7cb1b18cd2d41da2972233 "pdflatex"
   "bibliography.bib" 1793883180.5699 0 d41d8cd98f00b204e9800998ecf8427e ""
   (generated)
   "Resoconto_Vianelli.bbl"
   "Resoconto_Vianelli.blg"
   (rewritten before read)
-["pdflatex"] 1797095977.73422 "/home/vianelli/Desktop/TESI/Notebook_LateX/Resoconto_Vianelli.tex" "Resoconto_Vianelli.pdf" "Resoconto_Vianelli" 1797095980.61114 0
+["pdflatex"] 1797437119.11806 "/home/vianelli/Desktop/TESI/Notebook_LateX/Resoconto_Vianelli.tex" "Resoconto_Vianelli.pdf" "Resoconto_Vianelli" 1797437120.61462 0
   "../Immages/Comparison_BCS-Elbg_Nb_img_cond_allT.pdf" 1797067334.64836 49453 c345ae4be2a98a83bc43ea9bcff80efd ""
   "../Immages/Comparison_BCS-Elbg_Nb_real_cond_allT.pdf" 1797067332.47641 49173 512fbabe74d4cda796e8a9c68cbb21a9 ""
   "../Immages/MB_NDOS_Al_imaginary_1K.pdf" 1797094019.35878 162229 fee3160326c4286c8daa75fac56f3d18 ""
   "../Immages/MB_NDOS_Al_real_1K.pdf" 1797094016.91976 34070 ae38d71814bb5cddd7faa4e23ceaae1e ""
   "/etc/texmf/web2c/texmf.cnf" 1776337657.14639 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/vianelli/Desktop/TESI/Notebook_LateX/Resoconto_Vianelli.tex" 1797095977.2923 13092 d0975943b42a0c1e530892d447a4eae3 ""
+  "/home/vianelli/Desktop/TESI/Notebook_LateX/Resoconto_Vianelli.tex" 1797437117.11253 13093 8a30dc469f6354aa5ed7894ebde01ca4 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1095.tfm" 1136768653 3584 21b378cca2e40816b0e6d74a4dc98f04 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecbx1440.tfm" 1136768653 3584 13049b61b922a28b158a38aeff75ee9b ""
@@ -154,11 +154,11 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1776337674.29738 5472523 3385632d03104648b518c8e4afd7264e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1776337765 8214707 bf4a38c5e92493e5822f21a1f35325fc ""
-  "Resoconto_Vianelli.aux" 1797095980.34458 3299 a961ed27f95024bdc3a8be5c6b6b14a1 "pdflatex"
+  "Resoconto_Vianelli.aux" 1797437120.45412 3299 a961ed27f95024bdc3a8be5c6b6b14a1 "pdflatex"
   "Resoconto_Vianelli.bbl" 1796398724.66964 466 ee04f40f768daeed26442158e95aba61 "biber Resoconto_Vianelli"
-  "Resoconto_Vianelli.out" 1797095979.91257 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "Resoconto_Vianelli.run.xml" 1797095980.355 2405 1249b5221a590445b536e8da9f0ba71c "pdflatex"
-  "Resoconto_Vianelli.tex" 1797095977.2923 13092 d0975943b42a0c1e530892d447a4eae3 ""
+  "Resoconto_Vianelli.out" 1797437120.21512 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Resoconto_Vianelli.run.xml" 1797437120.46061 2405 1249b5221a590445b536e8da9f0ba71c "pdflatex"
+  "Resoconto_Vianelli.tex" 1797437117.11253 13093 8a30dc469f6354aa5ed7894ebde01ca4 ""
   (generated)
   "Resoconto_Vianelli.aux"
   "Resoconto_Vianelli.bcf"

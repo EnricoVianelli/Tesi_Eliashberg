@@ -1,0 +1,455 @@
+% Progress update for the co-supervisor (correlatore)
+% Figures are taken from ../Immages and ../BCS_notcostNDOS_conductivity_solutor (relative paths),
+% so this folder must stay inside TESI/ when compiling.
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[version=4]{mhchem}
+
+% ---------------- style ----------------
+\usetheme{default}
+\usecolortheme{default}
+\definecolor{unimi}{RGB}{0,57,107}
+\definecolor{accent}{RGB}{200,80,0}
+\setbeamercolor{structure}{fg=unimi}
+\setbeamercolor{frametitle}{fg=white,bg=unimi}
+\setbeamercolor{title}{fg=unimi}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=white,bg=unimi}
+\setbeamercolor{block body}{bg=unimi!8}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.1ex,leftskip=1em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\color{gray}\scriptsize
+  E.~Vianelli -- Thesis update\quad\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{1ex}}
+
+\graphicspath{{../Immages/}{../BCS_notcostNDOS_conductivity_solutor/}{../Notebook_LateX/}}
+
+\newcommand{\cmm}{\ensuremath{\mathrm{cm^{-1}}}}
+\newcommand{\twofig}[2]{%
+  \begin{columns}[T,onlytextwidth]
+    \column{0.495\textwidth}\centering\includegraphics[width=\linewidth]{#1}
+    \column{0.495\textwidth}\centering\includegraphics[width=\linewidth]{#2}
+  \end{columns}}
+
+\title{Numerical solution of the complex conductivity\\ of superconductors in BCS and Eliashberg theory}
+\subtitle{Progress update}
+\author{Enrico Vianelli}
+%\institute{Corso di Laurea Magistrale in Fisica}
+\date{December 2026}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+  \centering
+  %\includegraphics[width=0.36\textwidth]{tesiSCIENZE_TECNOLOGIE.jpg}\par\vspace{0.6cm}
+  {\usebeamercolor[fg]{title}\Large\bfseries\inserttitle\par}
+  \vspace{0.3cm}{\large\insertsubtitle\par}
+  \vspace{0.6cm}{\insertauthor\par}
+  \vspace{0.1cm}{\small\insertinstitute\par}
+  \vspace{0.1cm}{\small\insertdate\par}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{Status of the work}
+  Compute $\sigma(\omega,T)=\sigma_1+i\sigma_2$ of superconductors numerically, from weak coupling (BCS) to strong coupling (Eliashberg), and compare with experiments. \\
+  \vspace{0.4cm}
+    \textbf{Done}
+    \begin{itemize}
+      \item Mattis-Bardeen (MB) solver: Nb, Pb, Al;
+      \item Zimmermann formula (finite scattering rate $\gamma$);
+      \item two-band BCS fit of \ce{MgB2} data;
+      \item Nam formula with Eliashberg $Z(\omega)$, $\Delta(\omega)$ for Nb;
+      \item BCS vs Eliashberg comparison, $T=2$--$8.2$~K;
+      \item MB with a non-constant normal DOS (confined Al film).
+    \end{itemize}
+
+\end{frame}
+
+% =====================================================================
+\section{BCS}
+\begin{frame}{Mattis-Bardeen formula}
+  \vspace{-0.2cm}
+  \begin{align*}
+    \frac{\sigma_1}{\sigma_n} &= \frac{2}{\hbar\omega}\int_{\Delta}^{\infty}\!\frac{[f(E)-f(E+\hbar\omega)]\,(E^2+\Delta^2+\hbar\omega E)}{\sqrt{E^2-\Delta^2}\sqrt{(E+\hbar\omega)^2-\Delta^2}}\,dE\\
+    &\quad+ \frac{1}{\hbar\omega}\int_{\Delta-\hbar\omega}^{-\Delta}\!\frac{[1-2f(E+\hbar\omega)]\,(E^2+\Delta^2+\hbar\omega E)}{\sqrt{E^2-\Delta^2}\sqrt{(E+\hbar\omega)^2-\Delta^2}}\,dE\\
+    \frac{\sigma_2}{\sigma_n} &= \frac{1}{\hbar\omega}\int_{\Delta-\hbar\omega,\,-\Delta}^{\Delta}\!\frac{[1-2f(E+\hbar\omega)]\,(E^2+\Delta^2+\hbar\omega E)}{\sqrt{\Delta^2-E^2}\sqrt{(E+\hbar\omega)^2-\Delta^2}}\,dE
+  \end{align*}
+  \begin{itemize}
+    \item Weak coupling;
+    \item 1st term of $\sigma_1$: thermally excited quasiparticles ($\to0$ at $T=0$); 2nd term: pair breaking, only for $\hbar\omega>2\Delta$.
+    \item BCS Gap Approximation: $2\Delta_0=\alpha\,k_B T_c$ and $\Delta(T)\simeq\Delta_0\tanh\!\big(1.74\sqrt{T_c/T-1}\big)$.
+    \item Numerics: MATLAB \texttt{integral}; the inverse square-root end-point singularities are removed by changes of variable.
+  \end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------
+\begin{frame}{MB formula: Change of Variables}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.5\textwidth}
+    \begin{block}{$\sigma_1$ integral in $[\Delta,\infty)$}
+      \[
+      E=\Delta\cosh u,\qquad dE=\sqrt{E^2-\Delta^2}\,du
+      \]
+      \begin{itemize}\scriptsize
+        \item Cancels $1/\sqrt{E^2-\Delta^2}$; only $1/\sqrt{(E+\hbar\omega)^2-\Delta^2}$ remains, regular.
+        \item Cut at $E=\Delta+40\,k_BT$: $f(E)-f(e+\hbar\omega)\propto e^{-\frac{E-\Delta}{k_B T}}\Rightarrow \text{err}_{rel}\propto e^{-40}\simeq10^{-18}$.
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Finite intervals $[a,b]$}
+      \[
+      E=\frac{a+b}{2}+\frac{b-a}{2}\sin t,\quad t\in\Big[-\frac{\pi}{2},\frac{\pi}{2}\Big]
+      \]
+      \[
+      dE=\sqrt{(b-E)(E-a)}\,dt
+      \]
+      \begin{itemize}\scriptsize
+        \item Cancels the $\sqrt{b-E}$ and $\sqrt{E-a}$ zeros at both ends.
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \vspace{0.2cm}
+  {
+  \begin{tabular}{@{}lll@{}}
+    \toprule Integral & $[a,b]$ & Smooth factor left in the denominator\\ \midrule
+    $\sigma_1$, pair breaking ($\hbar\omega>2\Delta$) & $[\Delta-\hbar\omega,\,-\Delta]$ & $\sqrt{\Delta-E}\,\sqrt{E+\hbar\omega+\Delta}$\\
+    $\sigma_2$, $\hbar\omega<2\Delta$ & $[\Delta-\hbar\omega,\,\Delta]$ & $\sqrt{E+\Delta}\,\sqrt{E+\hbar\omega+\Delta}$\\
+    $\sigma_2$, $\hbar\omega>2\Delta$ & $[-\Delta,\,\Delta]$ & $\sqrt{(E+\hbar\omega)^2-\Delta^2}$\\ \bottomrule
+  \end{tabular}\par}
+
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{MB tests: Nb, Pb, Al}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.58\textwidth}\centering
+    \includegraphics[width=\linewidth]{BCS_Comparison_0.8Tc.pdf}
+    \column{0.40\textwidth}
+    \begin{center}\small
+    \begin{tabular}{@{}lcc@{}}
+      \toprule Material & $T_c$ (K) & $\alpha=2\Delta_0/k_BT_c$\\ \midrule
+      Nb & 9.3 & 3.65\\ Pb & 7.2 & 3.95\\ Al & 1.2 & 3.53\\ \bottomrule
+    \end{tabular}\end{center}
+    \begin{itemize}\small
+      \item In normalised units $\sigma_1$ drops at $\hbar\omega=2\Delta_0$ at $T=0$, and the edge moves to lower $\omega$ as $T$ grows: a check of the code.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Nb: MB vs experimental data (Pronin 1997)}
+  \twofig{BCS_Nb_real_cond_diffT_conv_units_fitexp.pdf}{BCS_Nb_imm_cond_diffT_conv_units_fitexp.pdf}
+  \vspace{0.2cm}
+  \begin{itemize}\small
+    \item $T_c=8.31$~K, $\alpha=4.1$; data from paper digitised with WebPlotDigitizer.
+    \item MB underestimates $\sigma_1$, especially at low $T$: expected, since Nb is a strong-coupling superconductor.
+    \item Dati: 
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Finite scattering rate: Zimmermann formula [1]}
+  Introducing the electron scattering rate $\gamma$, the conductivity is:\\
+  \[
+  \frac{\sigma(\omega)}{\sigma_n}=\frac{\gamma}{\gamma-i\omega}+\frac{\delta\sigma_{BCS}}{\sigma_n}
+  \] where
+  \vspace{0.2cm}
+  \[
+  \frac{\delta\sigma_{BCS}(\omega)}{\sigma_n}=\frac{i\gamma}{2\omega}\int_{-\infty}^{\infty}\frac{d\epsilon}{E}\tanh\!\Big(\frac{E}{2k_BT}\Big)\big[G_+(\epsilon,\omega)+G_-(\epsilon,\omega)\big],
+  \]
+  \vspace{0.2cm}
+  \[
+  G_\pm(\epsilon,\omega)=\frac{\epsilon^2Q_\pm+\left(Q_\pm+i\gamma\right)A_\pm}{Q_\pm\left[\epsilon^2-\left(Q_\pm+i\gamma\right)^2\right]},
+  \]
+  \vspace{0.2cm}
+  \[
+  Q_\pm^2=(E\pm\omega)^2-\Delta^2,\quad A_\pm=E(E\pm\omega)+\Delta^2 \quad \text{and}\quad E=\sqrt{\epsilon^2+\Delta^2} \quad (\operatorname{Im}Q_\pm>0).
+  \]
+    \vfill
+  {\small[1] G. Bimonte, H. Haakh, C. Henkel, F. Intravaia, \emph{Optical BCS conductivity at imaginary frequencies and dispersion energies of superconductors}, J. Phys. A: Math. Theor. \textbf{43}, 145304 (2010).https://arxiv.org/abs/0907.3775v3}
+\end{frame}
+% ---------------------------------------------------------------------
+\begin{frame}{Finite scattering rate: Test Nb}
+  \twofig{BCS_Nb_real_cond_finite_tau_diffT_conv_units_fitexp.pdf}{BCS_Nb_imm_cond_finite_tau_diffT_conv_units_fitexp.pdf}
+  \vspace{0.1cm}
+    \begin{itemize}\small
+      \item MB vs Zimmermann ($\gamma=150~\cmm$) vs Nb data.
+      \item Singularities inside the integration domain of $\delta\sigma_{BCS}$: the integral is splited so that they fall at the edges and hadled with a change of variable.
+    \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{MgB2}
+\begin{frame}{Two-band model for \ce{MgB2} ($T_c=32$~K)}
+    I have fitted the following model using finite $\tau$ BCS theory for $\sigma(\omega)$: \\
+    \[\sigma=p\,\sigma_{b1}+(1-p)\,\sigma_{b2}\]
+    \begin{itemize}\small
+      \item Each band with its own $\Delta_i(T)$, $\gamma_i(T)$.
+      \item $p$ shared by all $T$; $\Delta_i$, $\gamma_i$ free at each $T$ (no BCS $\Delta(T)$ assumed).
+      \item I used \texttt{lsqnonlin}, 20 random starts.
+      \item Bounds: $\Delta_1\in[0.05,10]$, $\Delta_2\in[0.05,6]$~meV, $\gamma_i\in[30,600]~\cmm$.
+    \end{itemize}
+    \vspace{0.2cm}
+    \begin{center}\footnotesize
+    Best fit: $\chi^2/\mathrm{dof}=3.94$, \ $p=0.31\pm0.12$\\[0.15cm]
+    \begin{tabular}{@{}ccccc@{}}
+      \toprule $T$ (K) & $\Delta_1$ (meV) & $\Delta_2$ (meV) & $\gamma_1$ (\cmm) & $\gamma_2$ (\cmm)\\ \midrule
+      3  & 5.054 & 1.192 & 307.9 & 30.0\\
+      15 & 3.477 & 1.515 & 243.0 & 78.1\\
+      20 & 2.470 & 1.805 & 219.4 & 133.5\\
+      27 & 2.078 & 1.243 & 89.9 & 95.5\\ \bottomrule
+    \end{tabular}\end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{\ce{MgB2}: fit vs data}
+  \twofig{BCS_2Bands_MgB2_real_cond_fit_freeD.pdf}{BCS_2Bands_MgB2_imm_cond_fit_freeD.pdf}
+  \vspace{0.1cm}
+  \begin{itemize}\small
+    \item Good agreement, except $\sigma_1$ at $T=3$~K: for $T\ll T_c$ and $\hbar\omega<2\Delta$ MB gives $\sigma_1\approx0$ (few thermal quasiparticles, no pair breaking).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{\ce{MgB2}: $\sigma$ as a function of $T$}
+  \twofig{BCS_2Bands_MgB2_real_cond_vs_T_fit.pdf}{BCS_2Bands_MgB2_imm_cond_vs_T_fit.pdf}
+  \vspace{0.2cm}
+  \begin{itemize}\small
+    \item Error bars $\pm0.15$, read from Fig.~2 of the experimental paper.
+    \item The two-band model describes \ce{MgB2} better than a single band.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Eliashberg}
+\begin{frame}{Eliashberg: Nam formula (from [2])}
+  \begin{align*}
+    \sigma(\omega)= & \frac{\omega_{pl}^{2}}{4\pi i\omega} \Big\{ \int_{0}^{\omega/2} d\omega' \left[ f(\omega') - f(\omega'-\omega) \right] \times\\
+    & \times\Big[ \frac{1 + n(\omega-\omega')n(\omega') - a(\omega-\omega')a(\omega')}{\epsilon(\omega-\omega') + \epsilon(\omega') + 2i\gamma_{imp}} - \frac{1 - n(\omega-\omega')n^{*}(\omega') + a(\omega-\omega')a^{*}(\omega')}{\epsilon(\omega-\omega') - \epsilon^{*}(\omega') + 2i\gamma_{imp}} \Big] \\
+    & + \int_{0}^{\infty} d\omega' \left[ f(\omega') - f(\omega'+\omega) \right]\times\\
+    & \times\Big[ \frac{1 - n(\omega+\omega')n(\omega') - a(\omega+\omega')a(\omega')}{\epsilon(\omega+\omega') + \epsilon(\omega') + 2i\gamma_{imp}} - \frac{1 + n(\omega+\omega')n^{*}(\omega') + a(\omega+\omega')a^{*}(\omega')}{\epsilon(\omega+\omega') - \epsilon^{*}(\omega') + 2i\gamma_{imp}} \Big] \\
+    & - \int_{0}^{\infty} d\omega' \tanh\Big(\frac{\omega+\omega'}{2T}\Big) \operatorname{Re} \Big[\frac{1 - n(\omega+\omega')n(\omega') - a(\omega+\omega')a(\omega')}{\epsilon(\omega+\omega') + \epsilon(\omega') + 2i\gamma_{imp}} \Big] \\
+    & - \int_{0}^{\omega/2} d\omega' \tanh\Big(\frac{\omega-\omega'}{2T}\Big) \operatorname{Re} \Big[ \frac{1 - n(\omega-\omega')n^{*}(\omega') + a(\omega-\omega')a^{*}(\omega')}{\epsilon(\omega-\omega') - \epsilon^{*}(\omega') + 2i\gamma_{imp}} \Big] \Big\},
+  \end{align*}
+    \vfill
+  {\small[2] A. E. Karakozov, E. G. Maksimov, A. V. Pronin, \emph{Far-infrared electrodynamics of superconducting Nb: comparison of theory and experiment}, Solid State Commun. \textbf{129}, 743 (2004).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Eliashberg: Nam formula}
+  where
+  \[
+  \epsilon(\omega)=Z(\omega)\sqrt{\omega^2-\Delta(\omega)^2},\quad a(\omega)=\frac{\Delta(\omega)}{\sqrt{\omega^2-\Delta(\omega)^2}} \quad \text{and} \quad n(\omega)=\frac{\omega}{\sqrt{\omega^2-\Delta(\omega)^2}} .
+  \]
+  \vspace{0.5cm}
+
+  \textbf{Input Eliashberg solution:} 
+  \[
+    \Delta(\omega_k) \quad \text{and} \quad  Z(\omega_k)
+  \]  
+  on a uniform grid $\omega_k=(k-1)h$ with step $h$.
+  \vspace{0.2cm}
+
+  \textbf{Branch of the square root:}
+  \[
+    s=\sqrt{\omega^2-\Delta^2},\quad \operatorname{Re}s\ge0\ \ (\operatorname{Im}s>0 \text{ if } \operatorname{Re}s=0)
+  \]
+  so that $\operatorname{Re}n(\omega)>0$ (quasiparticle DOS); then $n=\omega/s$, $a=\Delta/s$ and $\epsilon=Z\cdot s$.
+
+\end{frame}
+%----------------------------------------------------------------------
+\begin{frame}{Nam formula: integration scheme}
+  \small
+    \textbf{1. No true singularities}
+    \begin{itemize}\scriptsize
+      \item $\operatorname{Im}\Delta\neq0$ at $T>0$ $\Rightarrow$ $s\neq0$: at $\omega\simeq\operatorname{Re}\Delta$ only a finite peak of $|n|,|a|$, half-width $\sim|\operatorname{Im}\Delta|$.
+      \item $\operatorname{Im}(\text{denominators})\ge2\gamma_{imp}>0$ $\Rightarrow$ no poles.
+    \end{itemize}
+    \textbf{2. Quadrature on the grid} (\texttt{eliashberg\_nam.m})
+    \begin{itemize}\scriptsize
+      \item $\omega$ rounded to an even multiple of $h$, so that $\omega/2$ and $\omega\pm\omega'$ fall on grid nodes: no interpolation.
+      \item $\omega'\in[0,\omega/2]$ (terms 1, 4) and $[0,\omega_{max}-\omega]$ (terms 2, 3).
+      \item Trapezoid rule (\texttt{trapz}); then $\times\,\omega_{pl}^2/(4\pi i\omega)$ and meV $\to(\Omega\,\mathrm{cm})^{-1}$.
+      \item Valid if the gap-edge peak is resolved: $|\operatorname{Im}\Delta|\gtrsim h$.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{block}{Hybrid version}
+      (\texttt{eliashberg\_nam\_hybrid.m})
+      If a peak is narrower than $h$: spline interpolation of $\Delta$, $Z$; edges found from $\operatorname{Re}(\omega^2-\Delta^2)=0$; domain split at those points; composite Gauss--Legendre (12 nodes/panel) with panels shrinking geometrically towards them; check with a finer mesh.
+    \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Nb at $T=4.5$~K: $Z(\omega)$ and $\Delta(\omega)$}
+  \twofig{Elbg_Nb_Z_4.5K.pdf}{Elbg_Nb_D_4.5K.pdf}
+  \vspace{0.2cm}
+  \begin{itemize}\small
+    \item Nb: $T_c=8.31$~K, $\omega_{pl}=9200$~meV, $\gamma_{imp}=23.34~\mathrm{meV}\simeq188~\cmm$ (from $\rho_0=4.1~\mu\Omega\,\mathrm{cm}$).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Nb at $T=4.5$~K: my code vs paper vs data}
+  \twofig{Elbg_Nb_real_cond_4.5K.pdf}{Elbg_Nb_imm_cond_4.5K.pdf}
+  \vspace{0.1cm}
+  \begin{itemize}\small
+    \item Close to the published Eliashberg curves [2], with differences:
+    \item $\sigma_1$: minimum $\sim1~\cmm$ higher than the paper, and lower above it.
+    \item $\sigma_2$: higher at low $\omega$, lower at high $\omega$. Possibly due to the choice of parameters.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{BCS vs Eliashberg}
+\begin{frame}{BCS fitted on Eliashberg, data and paper ($T=4.5$~K)}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.40\textwidth}
+    Same $\gamma_{imp}=23.34$~meV in both models; BCS gap $\Delta$ as the only free parameter. Right: BCS fitted on my Eliashberg curves.
+    \vspace{0.3cm}
+    \begin{center}\small
+    \begin{tabular}{@{}lc@{}}
+      \toprule BCS $\Delta$ fitted on & $\Delta$ (meV)\\ \midrule
+      My Eliashberg & 1.349\\
+      Paper Eliashberg & 1.276\\
+      Pronin data & 1.118\\ \midrule
+      BCS approx.\ ($\alpha=4.1$) & 1.353\\ \bottomrule
+    \end{tabular}\end{center}
+    \column{0.58\textwidth}\centering
+    \includegraphics[height=0.42\textheight]{Comparison_BCSfit-Elbg_Nb_real_cond_4.5K.pdf}\\
+    \includegraphics[height=0.42\textheight]{Comparison_BCSfit-Elbg_Nb_img_cond_4.5K.pdf}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{BCS vs Eliashberg at different $T$ (BCS-approximation gap)}
+  \twofig{Comparison_BCS-Elbg_Nb_real_cond_allT.pdf}{Comparison_BCS-Elbg_Nb_img_cond_allT.pdf}
+  \vspace{0.1cm}
+  {\centering\scriptsize
+    \begin{tabular}{@{}lcccccc@{}}
+      \toprule $T$ (K) & 2 & 4.5 & 6 & 7.5 & 8 & 8.2\\ \midrule
+      BCS $\Delta$ (meV) & 1.490 & 1.435 & 1.290 & 0.965 & 0.755 & 0.230\\ \bottomrule
+    \end{tabular}\par}
+  \begin{itemize}\small
+    \item Dashed: BCS (Zimmermann); solid: Eliashberg (Nam). $\sigma_1$ is almost identical in the two theories.
+    \item Largest difference in $\sigma_2$: BCS is steeper and higher at low $\omega$; the difference shrinks as $T\to T_c$, where $\sigma_2\to0$.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Non-constant NDOS}
+\begin{frame}{MB with an energy-dependent normal DOS (Seibold \emph{et al.} 2017)}
+\begin{scriptsize}
+  \begin{align}
+\frac{\sigma_{1s}(\omega)}{\sigma_{1n}(\omega)} &= \frac{I(\omega)}{\Gamma(\omega)}, \label{eq:ratio}\\
+\Gamma(\omega) &= \frac{1}{\omega}\int_{-\infty}^{\infty}\! d\xi\, \mathcal{N}(\xi)\mathcal{N}(\xi+\omega)\,[f(\xi)-f(\xi+\omega)], \label{eq:Gamma}\\
+I(\omega) &= \frac{1}{2\omega}\int_{\Delta}^{\infty}\! dE\,\frac{f(E)-f(E+\omega)}{\varepsilon_1\varepsilon_2}\,\mathcal{B}
+-\frac{\Theta(\omega-2\Delta)}{4\omega}\int_{\Delta-\omega}^{-\Delta}\! dE\,\frac{1-2f(E+\omega)}{\varepsilon_1\varepsilon_2}\,\mathcal{B}, \label{eq:A1}\\
+\mathcal{B} &= \big[E(E+\omega)+\varepsilon_1\varepsilon_2+\Delta^2\big]\big[\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2)+\mathcal{N}(-\varepsilon_1)\mathcal{N}(-\varepsilon_2)\big] +\nonumber\\
+&\quad+\big[E(E+\omega)-\varepsilon_1\varepsilon_2+\Delta^2\big]\big[\mathcal{N}(\varepsilon_1)\mathcal{N}(-\varepsilon_2)+\mathcal{N}(-\varepsilon_1)\mathcal{N}(\varepsilon_2)\big], \label{eq:B}\\
+\varepsilon_1 &= \sqrt{E^2-\Delta^2}\quad \text{and} \quad \varepsilon_2=\sqrt{(E+\omega)^2-\Delta^2}. \label{eq:eps}
+\end{align}
+\end{scriptsize}
+    \begin{itemize}
+      \item $\mathcal B$ mixes $\mathcal N(\pm\varepsilon_1)\mathcal N(\pm\varepsilon_2)$. For a symmetric NDOS $\mathcal{B}=4[E(E+\omega)+\Delta^2]\,\mathcal{N}(\varepsilon_1)\mathcal{N}(\varepsilon_2)$.
+      \item $\sigma_2$ is obtained by a Kramers-Kronig (KK) transformation of $\sigma_1$ + superfluid $1/\omega$ term of weight $\propto\pi\Delta\,\mathcal N^2(0)/\Gamma(0)$.
+    \end{itemize}
+
+\end{frame}
+%----------------------------------------------------------------------
+\begin{frame}{NDOS: expression for confined film (Ummarino and Zaccone)}
+  \small
+  \textbf{$L>L_c$} ($E_F>\varepsilon^*$):
+  \[
+  N(\varepsilon)=N_0C\Big[\Theta(\varepsilon^*-\varepsilon)\sqrt{\tfrac{E_F}{\varepsilon^*}}\tfrac{\varepsilon}{E_F}
+  +\Theta(\varepsilon-\varepsilon^*)\sqrt{\frac{\varepsilon}{E_F}}\Big],\quad
+  C=\Big(1+\tfrac13\tfrac{L_c^3}{L^3}\Big)^{1/3},\ E_F=C^2E_{F,\mathrm{bulk}}
+  \]
+  \textbf{$L<L_c$} ($E_F<\varepsilon^*$):
+  \[
+  N(\varepsilon)=C'N_0\sqrt{\tfrac{E_F}{\varepsilon^*}}\,\tfrac{\varepsilon}{E_F},\quad
+  C'=\tfrac{2}{6^{1/3}}\sqrt{\tfrac{L}{L_c}},\ E_F=C'^2E_{F,\mathrm{bulk}}
+  \]
+  \[
+  \varepsilon^*=\frac{2\pi^2\hbar^2}{mL^2},\qquad L_c=\Big(\frac{2\pi}{n_0}\Big)^{1/3}
+  \]
+  \begin{itemize}
+    \item $n_0$ carrier density, $m$ electron mass, $E_{F,\mathrm{bulk}}$ bulk Fermi energy.
+    \item Energies measured from $E_F$: $\mathcal N(\xi)=N(E_F+\xi)/N_0$, not symmetrised.
+    \item $\mathcal N$ asymmetric around $E_F$ $\Rightarrow$ $I(\omega)$ from the general expression.
+  \end{itemize}
+\end{frame}
+% ---------------------------------------------------------------------
+\begin{frame}{NDOS: numerical implementation}
+  \begin{itemize}
+    \item MATLAB \texttt{integral}, tolerances $10^{-10}$ (rel.), $10^{-12}$ (abs.).
+    \item Thermal term: $E=\Delta\cosh u$ removes $1/\varepsilon_1$; cut at $E=\Delta+40\,k_BT$.
+    \item Pair-breaking term: $E=\tfrac{a+b}{2}+\tfrac{b-a}{2}\sin t$ removes both end-point singularities.
+    \item $\Gamma(\omega)$ on $[-\omega-40k_BT,\,40k_BT]$ (because $f(\xi) - f(\xi+w)\simeq 0$ otherwise); 
+    \item $\Gamma(0)=\int d\xi\,\mathcal N^2(-\partial_\xi f)$.
+    \item Kramers--Kronig applied to $h=(I-\Gamma)/\Gamma(0)\sim\omega'^{-2}$, so that the result does not depend on the cut-off:
+      \begin{itemize}\small
+        \item $\sim500$-point non-uniform grid up to $W=400\Delta$, cubic spline interpolation;
+        \item pole removed by subtracting $h(\omega)$;
+        \item analytic tail for $\omega'>W$ $=\frac{[h(W)-h(\omega)]}{2\omega}\ln\!\frac{W+\omega}{W-\omega}$.
+      \end{itemize}
+    \end{itemize}
+
+  \vspace{0.2cm}
+  \textbf{Check:} with $\mathcal N=$ const the code reproduces MB to better than $10^{-5}$ in $\sigma_1$ and $\sigma_2$.
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{NDOS: Al film at $T=1$~K}
+  \twofig{MB_NDOS_Al_real_1K.pdf}{MB_NDOS_Al_imaginary_1K.pdf}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item $E_{F,\mathrm{bulk}}=11700$~meV, $n_0=0.130\times10^{25}~\mathrm{m^{-3}}$, $L_c=169.1$~\AA; bulk gap ($T_c=1.20$~K) for MB and NDOS at $L=169$, $85$~\AA.
+    \item With the same gap, the NDOS curves lie on top of MB; the film gap ($T_c=1.76$~K at $L=L_c$) changes $\sigma$ strongly.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{NDOS: size of the effect (residuals vs MB, same $\Delta$)}
+  \twofig{MB_NDOS_Al_residuals_real_1K.pdf}{MB_NDOS_Al_residuals_imaginary_1K.pdf}
+  \vspace{0.2cm}
+  \begin{itemize}\small
+    \item $|\Delta\sigma_1|/\sigma_n\lesssim10^{-9}$: at the level of the integration tolerance.
+    \item $|\Delta\sigma_2|/\sigma_n\sim10^{-3}$--$10^{-2}$, largest at low $\omega$ and for the thinnest film (in part it's due to KK numerical error).
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Summary}
+\begin{frame}{Summary and points to discuss}
+
+    \textbf{Summary}
+    \begin{itemize}
+      \item BCS solvers (MB, Zimmermann) validated on Nb, Pb, Al.
+      \item Two-band BCS fits \ce{MgB2} with $\chi^2/\mathrm{dof}\approx3.9$.
+      \item Nam-Eliashberg solver for Nb reproduces the published curves, with small shifts.
+      \item BCS and Eliashberg differ mostly in $\sigma_2$; an effective BCS gap can mimic Eliashberg $\sigma_1$.
+      \item NDOS of a confined film: negligible effect at fixed gap.
+    \end{itemize}
+
+\end{frame}
+
+% =====================================================================
+\appendix
+
+\end{document}
